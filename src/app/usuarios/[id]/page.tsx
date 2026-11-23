@@ -7,7 +7,7 @@ import { liberarTentativasTutoria } from "@/lib/acoes";
 import { ApiError, api } from "@/lib/api";
 import { escolaridadeLabel, formatarData, perfilLabel } from "@/lib/dados";
 import { usuarioDaApi, type ModuloApi, type UsuarioApi } from "@/lib/mapeamento";
-import { perfisGestao } from "@/lib/permissoes";
+import { consomeJornadaDeCurso, perfisGestao } from "@/lib/permissoes";
 import { exigirSessao, obterToken } from "@/lib/sessao";
 
 export const metadata = {
@@ -20,7 +20,9 @@ export default async function UsuarioDetalhePage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  await exigirSessao(perfisGestao);
+  const sessaoAtual = await exigirSessao(perfisGestao);
+  // Instrutor em formação (aluno) não administra ninguém — mesmo bloqueio do UsuariosShell.
+  if (consomeJornadaDeCurso(sessaoAtual)) redirect("/nao-autorizado");
   const token = await obterToken();
 
   let usuario;

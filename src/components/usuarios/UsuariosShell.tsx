@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
+import { redirect } from "next/navigation";
 import { AppShell } from "@/components/layout/AppShell";
-import { itensUsuarios, perfisBase, perfisGestao } from "@/lib/permissoes";
+import { consomeJornadaDeCurso, itensUsuarios, perfisBase, perfisGestao } from "@/lib/permissoes";
 import { exigirSessao } from "@/lib/sessao";
 import type { Perfil, Usuario } from "@/lib/dados";
 import { UsuariosNav } from "./UsuariosNav";
@@ -23,6 +24,10 @@ export async function UsuariosShell({
 }) {
   const perfis: Perfil[] = apenasGestor ? ["gestor"] : apenasBase ? perfisBase : perfisGestao;
   const sessao = await exigirSessao(perfis);
+  // "instrutor" está no array acima pra cobrir o Instrutor-formador — mas o
+  // Instrutor em formação (aluno) não administra ninguém, então precisa do
+  // mesmo bloqueio que as páginas de Formação/Agenda/Materiais já aplicam.
+  if (consomeJornadaDeCurso(sessao)) redirect("/nao-autorizado");
   const conteudo = await children(sessao);
 
   return (
