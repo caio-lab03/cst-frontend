@@ -3,9 +3,10 @@ import { AppShell } from "@/components/layout/AppShell";
 import { SeloUsuario } from "@/components/usuarios/Selos";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
+import { liberarTentativasTutoria } from "@/lib/acoes";
 import { ApiError, api } from "@/lib/api";
 import { escolaridadeLabel, formatarData, perfilLabel } from "@/lib/dados";
-import { usuarioDaApi, type UsuarioApi } from "@/lib/mapeamento";
+import { usuarioDaApi, type ModuloApi, type UsuarioApi } from "@/lib/mapeamento";
 import { perfisGestao } from "@/lib/permissoes";
 import { exigirSessao, obterToken } from "@/lib/sessao";
 
@@ -54,6 +55,11 @@ export default async function UsuarioDetalhePage({
     ["Cadastrado em", formatarData(usuario.criadoEm)],
   ];
 
+  const ehAlunoDaTrilha = usuario.perfil === "instrutor" || usuario.perfil === "facilitador";
+  const modulos = ehAlunoDaTrilha
+    ? await api.get<ModuloApi[]>("/dashboard/modulos", { token: token ?? undefined })
+    : [];
+
   return (
     <AppShell perfis={perfisGestao}>
       <div className="flex flex-wrap items-center gap-3">
@@ -74,6 +80,35 @@ export default async function UsuarioDetalhePage({
             ))}
         </dl>
       </Card>
+
+      {ehAlunoDaTrilha && modulos.length > 0 && (
+        <Card glass className="mt-6">
+          <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
+            Tutoria
+          </p>
+          <p className="text-body mt-1 text-ink-muted">
+            Libera novas tentativas de avaliação para {usuario.nome} num módulo específico, após o limite de 3
+            tentativas ser atingido.
+          </p>
+          <form action={liberarTentativasTutoria} className="mt-4 flex flex-wrap items-end gap-3">
+            <input type="hidden" name="usuarioId" value={usuario.id} />
+            <label className="flex flex-col gap-1 text-caption font-semibold">
+              Módulo
+              <select name="moduloId" className="rounded-xl border border-border px-3 py-2 text-body">
+                {modulos.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {m.titulo}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <Button type="submit" variant="outline">
+              Liberar tentativas
+            </Button>
+          </form>
+        </Card>
+      )}
+
       <Button href="/usuarios" variant="outline" className="mt-6">
         Voltar à lista
       </Button>

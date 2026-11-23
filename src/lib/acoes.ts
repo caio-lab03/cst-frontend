@@ -398,3 +398,51 @@ export async function criarUsuarioDireto(_prev: EstadoForm, fd: FormData): Promi
   revalidatePath("/usuarios");
   return { ok: `${nome} cadastrado(a) com sucesso.` };
 }
+
+/* ------------------------------ Avaliações e certificação ------------------------------ */
+
+export async function submeterAvaliacao(_prev: EstadoForm, fd: FormData): Promise<EstadoForm> {
+  const token = await obterToken();
+  if (!token) return { erro: "Sessão expirada. Entre novamente." };
+
+  const moduloId = txt(fd, "moduloId");
+  const notaTxt = txt(fd, "nota");
+  const body = notaTxt ? { nota: Number(notaTxt) } : {};
+
+  try {
+    const r = await api.post<{ mensagem: string }>(`/avaliacoes/${moduloId}/submeter`, body, { token });
+    revalidatePath(`/formacao/${moduloId}/avaliacao`);
+    revalidatePath("/formacao");
+    return { ok: r.mensagem };
+  } catch (e) {
+    if (e instanceof ApiError) return { erro: e.message };
+    throw e;
+  }
+}
+
+export async function decidirCertificacao(fd: FormData) {
+  const token = await obterToken();
+  if (!token) return;
+  const id = txt(fd, "id");
+  const decisao = txt(fd, "decisao") === "aprovar" ? "aprovar" : "recusar";
+  try {
+    await api.post(`/avaliacoes/certificacoes/${id}/decisao`, { decisao }, { token });
+  } catch {
+    // Silencioso: a lista revalidada já reflete o estado real do backend.
+  }
+  revalidatePath("/certificacoes");
+}
+
+export async function liberarTentativasTutoria(fd: FormData) {
+  const token = await obterToken();
+  if (!token) return;
+  const usuarioId = txt(fd, "usuarioId");
+  const moduloId = txt(fd, "moduloId");
+  if (!usuarioId || !moduloId) return;
+  try {
+    await api.post(`/avaliacoes/${moduloId}/liberar-tutoria/${usuarioId}`, undefined, { token });
+  } catch {
+    // Silencioso: quem chamou vê o próprio detalhe do usuário revalidado.
+  }
+  revalidatePath(`/usuarios/${usuarioId}`);
+}

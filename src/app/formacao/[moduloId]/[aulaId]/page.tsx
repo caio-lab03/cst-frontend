@@ -97,6 +97,10 @@ export default async function AulaPage({
           </p>
         </div>
 
+        <Button href={`/formacao/${modulo.id}/avaliacao`} className="mt-6">
+          Fazer avaliação do módulo
+        </Button>
+
         <div className="mt-8 flex items-center justify-between gap-3">
           {anterior ? (
             <Button href={`/formacao/${anterior.id}/geral`} variant="outline">

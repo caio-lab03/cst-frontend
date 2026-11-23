@@ -8,6 +8,7 @@ export const navItems: NavItem[] = [
   { href: "/formacao", label: "Formação" },
   { href: "/agenda", label: "Agenda" },
   { href: "/materiais", label: "Materiais" },
+  { href: "/certificados", label: "Certificados" },
 ];
 
 export function itensDeNavegacao(sessao: Usuario): NavItem[] {
@@ -18,7 +19,7 @@ export function itensDeNavegacao(sessao: Usuario): NavItem[] {
   if (!consomeJornadaDeCurso(sessao)) {
     const inicio = navItems.filter((item) => item.href === "/inicio");
     const [usuarios, ...subitens] = itensUsuarios(sessao.perfil);
-    return [...inicio, { ...usuarios, subitens }];
+    return [...inicio, { ...usuarios, subitens }, { href: "/certificacoes", label: "Certificações" }];
   }
   return navItems;
 }

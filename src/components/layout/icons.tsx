@@ -115,4 +115,6 @@ export const iconByHref: Record<string, ComponentType<IconProps>> = {
   "/usuarios/importar": IconUpload,
   "/usuarios/legados": IconArchive,
   "/usuarios/novo": IconUsers,
+  "/certificados": IconCheck,
+  "/certificacoes": IconCheck,
 };
