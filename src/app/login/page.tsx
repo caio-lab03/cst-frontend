@@ -9,17 +9,6 @@ export const metadata = {
   title: "Entrar — CST",
 };
 
-// Contas semeadas no backend (CST-main, InMemoryMockRepository) para testes.
-const contasDemo = [
-  ["Gestor", "roberto.mendes@saude.gov.br"],
-  ["Coordenador", "helena.ramos@saude.gov.br"],
-  ["Instrutor", "carlos.silva@saude.gov.br"],
-  ["Facilitador", "juliana.costa@saude.gov.br"],
-  ["Conta pendente", "lucas.ferreira@saude.gov.br"],
-  ["Conta recusada", "tatiane.alves@saude.gov.br"],
-  ["Conta desativada", "rodrigo.antunes@saude.gov.br"],
-];
-
 export default async function LoginPage({
   searchParams,
 }: {
@@ -127,19 +116,6 @@ export default async function LoginPage({
               Fale com o suporte
             </a>
           </p>
-
-          {/* Apenas na demonstração: remover quando houver autenticação real. */}
-          <details className="mt-6 text-caption text-ink-muted">
-            <summary className="cursor-pointer font-semibold">Contas de demonstração</summary>
-            <p className="mt-2">Senha de todas: 123456</p>
-            <ul className="mt-1 list-disc pl-5">
-              {contasDemo.map(([perfil, email]) => (
-                <li key={email}>
-                  {perfil}: {email}
-                </li>
-              ))}
-            </ul>
-          </details>
         </div>
       </section>
     </div>
