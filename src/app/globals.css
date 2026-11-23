@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+:root {
+  /*
+   * Paleta — extraída da arte "background00.png" (painel esquerdo do
+   * login): azul e verde vívidos como cores de ação, periwinkle e
+   * verde médio (tons do ícone) como apoio, fundo cinza-claro neutro.
+   */
+  --color-primary: #2035fb; /* Azul vívido — texto "Cuidadores" / cruz do ícone */
+  --color-primary-subtle: #e3e6fe;
+  --color-success: #059138; /* Verde vívido — texto "Programa Treinamento" */
+  --color-success-subtle: #e0f5e6;
+  --color-danger: #dc3545; /* Vermelho de erro (semântico, fora da arte) */
+  --color-danger-subtle: #fbe7e6;
+  --color-warning: #8490ea; /* Periwinkle — lóbulo azul-claro do ícone */
+  --color-warning-subtle: #ececfc;
+  --color-institutional: #16217d; /* Índigo profundo — âncora para superfícies grandes */
+  --color-surface: #ffffff;
+  --color-background: #f0f0f0; /* Cinza-claro de fundo da arte */
+  --color-ink: #1e2749;
+  --color-ink-muted: #6b7280;
+  --color-border: #e2e2e2;
+
+  /* Tokens crus da arte, para uso direto em ilustrações */
+  --color-art-green: #44a744; /* Verde médio — lóbulo do ícone */
+  --color-art-blue-soft: #8490ea; /* = warning, alias semântico */
+
+  /* Espaçamento (estrutura herdada da prototipagem) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Raios (estrutura herdada da prototipagem) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-2xl: 32px;
+
+  /* Glassmorfismo — Glassy Dashboard V2 (superfícies de destaque: navegação, indicadores, painéis) */
+  --glass-bg: rgba(255, 255, 255, 0.46);
+  --glass-bg-strong: rgba(255, 255, 255, 0.68);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-shadow: 0 8px 32px rgba(30, 39, 73, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  --glass-blur: 22px;
+}
+
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-primary-subtle: var(--color-primary-subtle);
+  --color-success: var(--color-success);
+  --color-success-subtle: var(--color-success-subtle);
+  --color-danger: var(--color-danger);
+  --color-danger-subtle: var(--color-danger-subtle);
+  --color-warning: var(--color-warning);
+  --color-warning-subtle: var(--color-warning-subtle);
+  --color-institutional: var(--color-institutional);
+  --color-surface: var(--color-surface);
+  --color-background: var(--color-background);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-border: var(--color-border);
+
+  --color-art-green: var(--color-art-green);
+
+  --font-sans: var(--font-brand);
+}
+
+body {
+  position: relative;
+  background: var(--color-background);
+  color: var(--color-ink);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/*
+ * Manchas de cor fixas e desfocadas atrás do conteúdo — é o que o
+ * backdrop-filter dos elementos .glass precisa pra ter o que "vidrar".
+ * Sem isso, um card translúcido sobre um fundo quase uniforme fica
+ * indistinguível de um card branco sólido.
+ */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  border-radius: 9999px;
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+body::before {
+  top: -12%;
+  right: -8%;
+  width: 640px;
+  height: 640px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-primary) 55%, transparent) 0%, transparent 72%);
+}
+
+body::after {
+  bottom: -18%;
+  left: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-success) 50%, transparent) 0%, transparent 72%);
+}
+
+/* Glassmorfismo — usar só em navegação, indicadores e painéis de destaque (nunca em texto corrido/tabelas). */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Animações suaves — entrada discreta de conteúdo e microinterações. */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fade-in-up 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in {
+    animation: none;
+  }
+}
+
+/* Escala tipográfica (estrutura herdada da prototipagem) */
+.text-page-title {
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 700;
+}
+
+.text-section-title {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 700;
+}
+
+.text-subtitle {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+
+.text-body {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.text-caption {
+  font-size: 14px;
+  line-height: 20px;
+}
