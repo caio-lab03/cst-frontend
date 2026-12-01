@@ -40,12 +40,9 @@
   --radius-xl: 22px;
   --radius-2xl: 32px;
 
-  /* Glassmorfismo — Glassy Dashboard V2 (superfícies de destaque: navegação, indicadores, painéis) */
-  --glass-bg: rgba(255, 255, 255, 0.46);
-  --glass-bg-strong: rgba(255, 255, 255, 0.68);
-  --glass-border: rgba(255, 255, 255, 0.5);
-  --glass-shadow: 0 8px 32px rgba(30, 39, 73, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  --glass-blur: 22px;
+  /* Superfícies elevadas (cards, navegação, painéis) — sólidas, sem vidro/blur. */
+  --shadow-surface: 0 1px 2px rgba(30, 39, 73, 0.06), 0 1px 3px rgba(30, 39, 73, 0.05);
+  --shadow-surface-strong: 0 2px 4px rgba(30, 39, 73, 0.06), 0 10px 28px rgba(30, 39, 73, 0.09);
 }
 
 @theme inline {
@@ -77,53 +74,17 @@ body {
   overflow-x: hidden;
 }
 
-/*
- * Manchas de cor fixas e desfocadas atrás do conteúdo — é o que o
- * backdrop-filter dos elementos .glass precisa pra ter o que "vidrar".
- * Sem isso, um card translúcido sobre um fundo quase uniforme fica
- * indistinguível de um card branco sólido.
- */
-body::before,
-body::after {
-  content: "";
-  position: fixed;
-  z-index: -1;
-  border-radius: 9999px;
-  filter: blur(70px);
-  pointer-events: none;
-}
-
-body::before {
-  top: -12%;
-  right: -8%;
-  width: 640px;
-  height: 640px;
-  background: radial-gradient(circle, color-mix(in srgb, var(--color-primary) 55%, transparent) 0%, transparent 72%);
-}
-
-body::after {
-  bottom: -18%;
-  left: -10%;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, color-mix(in srgb, var(--color-success) 50%, transparent) 0%, transparent 72%);
-}
-
-/* Glassmorfismo — usar só em navegação, indicadores e painéis de destaque (nunca em texto corrido/tabelas). */
+/* Superfícies elevadas (cards, navegação, painéis de destaque) — sólidas, com sombra real, sem translucidez. */
 .glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-surface);
 }
 
 .glass-strong {
-  background: var(--glass-bg-strong);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-surface-strong);
 }
 
 /* Animações suaves — entrada discreta de conteúdo e microinterações. */
