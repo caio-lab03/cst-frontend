@@ -56,6 +56,15 @@ export default async function LoginPage({
 
       <section className="flex flex-col justify-center px-6 py-12 sm:px-16">
         <div className="mx-auto w-full max-w-sm">
+          <Image
+            src="/logo-cuidadores.png"
+            alt="Programa Treinamento de Habilidades para Cuidadores"
+            width={724}
+            height={490}
+            className="mx-auto mb-6 h-20 w-auto md:hidden"
+            priority
+          />
+
           <p className="text-section-title text-ink">Bem-vindo(a)</p>
 
           {senha === "redefinida" && (
