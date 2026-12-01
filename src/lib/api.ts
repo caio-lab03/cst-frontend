@@ -45,10 +45,19 @@ async function request<T>(path: string, { method = "GET", body, token, query }: 
   }
 
   const text = await res.text();
-  const data = text ? JSON.parse(text) : null;
+  let data: unknown = null;
+  if (text) {
+    try {
+      data = JSON.parse(text);
+    } catch {
+      // Erros não tratados do backend (500 genérico, proxy, etc.) voltam como texto puro, não JSON.
+      if (!res.ok) throw new ApiError(res.status, "Erro ao comunicar com o servidor. Tente novamente em instantes.");
+      throw new ApiError(res.status, "Resposta inesperada do servidor.");
+    }
+  }
 
   if (!res.ok) {
-    const detail = data?.detail;
+    const detail = (data as { detail?: unknown } | null)?.detail;
     const message = typeof detail === "string" ? detail : "Erro ao comunicar com o servidor.";
     throw new ApiError(res.status, message);
   }

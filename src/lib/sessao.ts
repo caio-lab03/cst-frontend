@@ -14,6 +14,7 @@ const COOKIE = "cst_token";
 export async function criarSessao(token: string) {
   (await cookies()).set(COOKIE, token, {
     httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
     maxAge: 60 * 60 * 24, // 24h, mesma validade do token (ver ACCESS_TOKEN_EXPIRE_MINUTES no backend)
