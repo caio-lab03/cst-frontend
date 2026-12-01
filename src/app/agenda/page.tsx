@@ -50,10 +50,7 @@ export default async function AgendaPage({
   if (!consomeJornadaDeCurso(sessao)) {
     return (
       <AppShell>
-        <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
-          Agenda da formação
-        </p>
-        <h1 className="text-section-title mt-1">Encontros e atividades</h1>
+        <h1 className="text-section-title">Encontros e atividades</h1>
         <AreaFacilitador titulo="A agenda" />
       </AppShell>
     );
@@ -89,15 +86,12 @@ export default async function AgendaPage({
 
   return (
     <AppShell>
-      <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
-        Agenda da formação
-      </p>
-      <h1 className="text-section-title mt-1">Encontros e atividades</h1>
+      <h1 className="text-section-title">Encontros e atividades</h1>
       <p className="text-body mt-1 text-ink-muted">
         Consulte compromissos, prazos e registros da sua jornada.
       </p>
 
-      <div className="mt-6 rounded-2xl bg-[#546af0] p-6 text-white">
+      <div className="mt-6 rounded-2xl bg-accent p-6 text-white">
         <p className="text-caption font-semibold uppercase tracking-wide text-white/70">
           Próximo encontro
         </p>
@@ -145,12 +139,12 @@ export default async function AgendaPage({
                 <span
                   key={dia}
                   className={`relative flex h-8 w-8 items-center justify-center justify-self-center rounded-full text-caption ${
-                    hojeEmDestaque ? "bg-[#546af0] font-bold text-white" : "text-ink hover:bg-[#e5e9fd]"
+                    hojeEmDestaque ? "bg-accent font-bold text-white" : "text-ink hover:bg-accent-subtle"
                   }`}
                 >
                   {dia}
                   {temEvento && !hojeEmDestaque && (
-                    <span className="absolute bottom-0.5 h-1 w-1 rounded-full bg-[#41ac42]" />
+                    <span className="absolute bottom-0.5 h-1 w-1 rounded-full bg-art-green" />
                   )}
                 </span>
               );

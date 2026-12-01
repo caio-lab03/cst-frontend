@@ -44,10 +44,7 @@ export default async function MateriaisPage({
   if (!consomeJornadaDeCurso(sessao)) {
     return (
       <AppShell>
-        <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
-          Biblioteca
-        </p>
-        <h1 className="text-section-title mt-1">Materiais da formação</h1>
+        <h1 className="text-section-title">Materiais da formação</h1>
         <AreaFacilitador titulo="A biblioteca de materiais" />
       </AppShell>
     );
@@ -62,10 +59,7 @@ export default async function MateriaisPage({
 
   return (
     <AppShell>
-      <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
-        Biblioteca
-      </p>
-      <h1 className="text-section-title mt-1">Materiais da formação</h1>
+      <h1 className="text-section-title">Materiais da formação</h1>
       <p className="text-body mt-1 text-ink-muted">
         Encontre guias, vídeos, atividades e materiais complementares.
       </p>
@@ -80,7 +74,7 @@ export default async function MateriaisPage({
         />
         <button
           type="submit"
-          className="inline-flex items-center justify-center rounded-xl bg-[#546af0] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#3d52d6]"
+          className="inline-flex items-center justify-center rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#3d52d6]"
         >
           Buscar materiais
         </button>
@@ -93,8 +87,8 @@ export default async function MateriaisPage({
             href={`/materiais?${new URLSearchParams({ ...(busca ? { busca } : {}), ...(t.value ? { tipo: t.value } : {}) })}`}
             className={`rounded-full px-4 py-2 text-caption font-semibold transition-colors ${
               tipo === t.value
-                ? "bg-[#546af0] text-white"
-                : "border border-border text-ink-muted hover:bg-[#e5e9fd]"
+                ? "bg-accent text-white"
+                : "border border-border text-ink-muted hover:bg-accent-subtle"
             }`}
           >
             {t.label}
@@ -133,7 +127,7 @@ export default async function MateriaisPage({
         </div>
       )}
 
-      <div className="mt-8 flex flex-col gap-4 rounded-2xl bg-[#546af0] p-6 text-white sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-8 flex flex-col gap-4 rounded-2xl bg-accent p-6 text-white sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-body font-semibold">Não encontrou o material?</p>
           <p className="text-caption text-white/80">
@@ -142,7 +136,7 @@ export default async function MateriaisPage({
         </div>
         <a
           href="/agenda"
-          className="inline-flex items-center justify-center rounded-xl bg-[#41ac42] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#358f37]"
+          className="inline-flex items-center justify-center rounded-xl bg-art-green px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#358f37]"
         >
           Falar com tutoria
         </a>

@@ -15,6 +15,8 @@
   --color-warning: #8490ea; /* Periwinkle — lóbulo azul-claro do ícone */
   --color-warning-subtle: #ececfc;
   --color-institutional: #16217d; /* Índigo profundo — âncora para superfícies grandes */
+  --color-accent: #546af0; /* Azul suave — destaques informativos (encontros, CTAs de apoio) */
+  --color-accent-subtle: #e5e9fd;
   --color-surface: #ffffff;
   --color-background: #f0f0f0; /* Cinza-claro de fundo da arte */
   --color-ink: #1e2749;
@@ -55,6 +57,8 @@
   --color-warning: var(--color-warning);
   --color-warning-subtle: var(--color-warning-subtle);
   --color-institutional: var(--color-institutional);
+  --color-accent: var(--color-accent);
+  --color-accent-subtle: var(--color-accent-subtle);
   --color-surface: var(--color-surface);
   --color-background: var(--color-background);
   --color-ink: var(--color-ink);

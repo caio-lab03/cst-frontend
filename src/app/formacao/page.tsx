@@ -25,10 +25,7 @@ export default async function FormacaoPage() {
   if (!consomeJornadaDeCurso(sessao)) {
     return (
       <AppShell>
-        <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
-          Minha formação
-        </p>
-        <h1 className="text-section-title mt-1">Treinamento de Habilidades para Cuidadores</h1>
+        <h1 className="text-section-title">Treinamento de Habilidades para Cuidadores</h1>
         <AreaFacilitador titulo="A formação" />
       </AppShell>
     );
@@ -42,16 +39,13 @@ export default async function FormacaoPage() {
 
   return (
     <AppShell>
-      <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
-        Minha formação
-      </p>
-      <h1 className="text-section-title mt-1">Treinamento de Habilidades para Cuidadores</h1>
+      <h1 className="text-section-title">Treinamento de Habilidades para Cuidadores</h1>
       <p className="text-body mt-1 text-ink-muted">
         Avance no seu ritmo e acompanhe cada etapa da jornada.
       </p>
 
-      <Card glass className="mt-6 bg-[#e5e9fd]">
-        <p className="text-caption font-semibold uppercase tracking-wide text-[#546af0]">
+      <Card glass className="mt-6 bg-accent-subtle">
+        <p className="text-caption font-semibold uppercase tracking-wide text-accent">
           Progresso geral
         </p>
         <div className="mt-3 flex items-center gap-4">
@@ -94,7 +88,7 @@ export default async function FormacaoPage() {
       )}
 
       <div className="mt-6 flex overflow-hidden rounded-2xl border border-border bg-surface">
-        <span className="w-1.5 shrink-0 bg-[#41ac42]" />
+        <span className="w-1.5 shrink-0 bg-art-green" />
         <div className="p-6">
           <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
             Encontros e práticas
@@ -104,7 +98,7 @@ export default async function FormacaoPage() {
           </p>
           <a
             href="/agenda"
-            className="mt-4 inline-flex items-center justify-center rounded-xl border border-[#546af0] bg-surface px-5 py-3 text-sm font-semibold text-[#546af0] transition-colors hover:bg-[#e5e9fd]"
+            className="mt-4 inline-flex items-center justify-center rounded-xl border border-accent bg-surface px-5 py-3 text-sm font-semibold text-accent transition-colors hover:bg-accent-subtle"
           >
             Ir para a agenda
           </a>
