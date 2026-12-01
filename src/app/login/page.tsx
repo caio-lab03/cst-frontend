@@ -78,18 +78,8 @@ export default async function LoginPage({
       </section>
 
       <section className="flex flex-col justify-center px-6 py-12 sm:px-16">
-        <div className="glass-strong animate-in relative mx-auto w-full max-w-sm overflow-hidden rounded-2xl p-6 sm:p-10">
-          <div
-            aria-hidden
-            className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-warning to-success"
-          />
-
-          <div>
-            <p className="text-section-title text-ink">Bem-vindo(a)</p>
-            <p className="text-caption mt-1 text-ink-muted">
-              Entre com suas credenciais institucionais para acessar a plataforma.
-            </p>
-          </div>
+        <div className="mx-auto w-full max-w-sm">
+          <p className="text-section-title text-ink">Bem-vindo(a)</p>
 
           {senha === "redefinida" && (
             <div className="mt-6">
@@ -101,22 +91,28 @@ export default async function LoginPage({
             </div>
           )}
 
-          <LoginForm />
+          <div className="glass-strong animate-in mt-6 rounded-2xl p-6 sm:p-8">
+            <LoginForm />
+          </div>
 
-          <hr className="my-7 border-border" />
-
-          <div className="flex flex-col gap-3">
+          <div className="mt-6 flex flex-col gap-3">
             <p className="text-caption text-ink-muted">
               Recebeu um convite por e-mail?{" "}
               {/* Demo: em produção a pessoa chega por /convite/:token, enviado no e-mail. */}
-              <Link href="/convite/convite-valido-teste-2026" className="font-semibold text-primary">
+              <Link
+                href="/convite/convite-valido-teste-2026"
+                className="font-semibold text-primary underline-offset-2 transition-colors hover:underline"
+              >
                 Complete seu cadastro
               </Link>
               . O cadastro é feito somente por convite individual.
             </p>
             <p className="text-caption text-ink-muted">
               Precisa de ajuda para acessar?{" "}
-              <a href="#" className="font-semibold text-institutional">
+              <a
+                href="#"
+                className="font-semibold text-institutional underline-offset-2 transition-colors hover:underline"
+              >
                 Fale com o suporte
               </a>
             </p>

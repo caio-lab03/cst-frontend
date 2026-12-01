@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { AppShell } from "@/components/layout/AppShell";
-import { IconCheck, IconMail, IconUsers } from "@/components/layout/icons";
 import { Card } from "@/components/ui/Card";
 import { DonutChart, type DonutDatum } from "@/components/ui/DonutChart";
 import { Histogram, type HistogramDatum } from "@/components/ui/Histogram";
@@ -92,65 +91,37 @@ export default async function InicioPage() {
 
     return (
       <AppShell>
-        <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
-          Bem-vindo(a), {sessao.nome}
-        </p>
-        <h1 className="text-section-title mt-1">Painel de gestão</h1>
+        <h1 className="text-section-title">Painel de gestão</h1>
         <p className="text-body mt-1 text-ink-muted">
-          Acompanhe aprovações, convites e as pessoas sob sua responsabilidade.
+          Olá, {sessao.nome}. Acompanhe aprovações, convites e as pessoas sob sua responsabilidade.
         </p>
 
-        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
-          <Link href="/usuarios/pendentes">
-            <Card glass className="h-full transition-shadow hover:shadow-[0_12px_40px_rgba(30,39,73,0.12)]">
-              <div className="flex items-center gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-warning-subtle text-institutional">
-                  <IconCheck className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
-                    Aprovações pendentes
-                  </p>
-                  <p className="mt-1 text-3xl font-bold text-ink">{pendentes}</p>
-                </div>
-              </div>
-            </Card>
-          </Link>
-          <Link href="/usuarios">
-            <Card glass className="h-full transition-shadow hover:shadow-[0_12px_40px_rgba(30,39,73,0.12)]">
-              <div className="flex items-center gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-subtle text-primary">
-                  <IconUsers className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
-                    Pessoas no seu escopo
-                  </p>
-                  <p className="mt-1 text-3xl font-bold text-ink">{equipe}</p>
-                </div>
-              </div>
-            </Card>
-          </Link>
-          <Link href="/usuarios/convites">
-            <Card glass className="h-full transition-shadow hover:shadow-[0_12px_40px_rgba(30,39,73,0.12)]">
-              <div className="flex items-center gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-success-subtle text-success">
-                  <IconMail className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
-                    Convites em aberto
-                  </p>
-                  <p className="mt-1 text-3xl font-bold text-ink">{convitesAbertos}</p>
-                </div>
-              </div>
-            </Card>
-          </Link>
-        </div>
+        <Card glass className="mt-6 overflow-hidden !p-0">
+          <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <Link href="/usuarios/pendentes" className="block p-6 transition-colors hover:bg-background">
+              <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
+                Aprovações pendentes
+              </p>
+              <p className="mt-1 text-3xl font-bold text-ink">{pendentes}</p>
+            </Link>
+            <Link href="/usuarios" className="block p-6 transition-colors hover:bg-background">
+              <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
+                Pessoas no seu escopo
+              </p>
+              <p className="mt-1 text-3xl font-bold text-ink">{equipe}</p>
+            </Link>
+            <Link href="/usuarios/convites" className="block p-6 transition-colors hover:bg-background">
+              <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
+                Convites em aberto
+              </p>
+              <p className="mt-1 text-3xl font-bold text-ink">{convitesAbertos}</p>
+            </Link>
+          </div>
+        </Card>
 
         {mostraIndicadoresDeEquipe && (
           <>
-            <h2 className="text-subtitle mt-10">
+            <h2 className="text-subtitle mt-10 border-t border-border pt-8">
               {ehGestor ? "Indicadores da plataforma" : `Indicadores de ${rotuloEquipe.toLowerCase()}`}
             </h2>
             <p className="text-caption mt-1 text-ink-muted">
@@ -205,16 +176,13 @@ export default async function InicioPage() {
 
   return (
     <AppShell>
-      <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
-        Bem-vindo(a), {sessao.nome}
-      </p>
-      <h1 className="text-section-title mt-1">Continue sua jornada</h1>
+      <h1 className="text-section-title">Continue sua jornada</h1>
       <p className="text-body mt-1 text-ink-muted">
-        Acompanhe o progresso da formação e seus próximos compromissos.
+        Olá, {sessao.nome}. Acompanhe o progresso da formação e seus próximos compromissos.
       </p>
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_360px]">
-        <div className="relative overflow-hidden rounded-2xl bg-[#546af0] p-8 text-white">
+        <div className="relative overflow-hidden rounded-2xl bg-primary p-8 text-white">
           <p className="text-caption relative font-semibold uppercase tracking-wide text-white/70">
             Em andamento
           </p>
@@ -246,26 +214,29 @@ export default async function InicioPage() {
         </div>
       </div>
 
-      <h3 className="text-subtitle mt-10">Visão geral</h3>
-      <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-3">
-        <Card>
-          <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
-            Progresso geral
-          </p>
-          <p className="mt-2 text-3xl font-bold">{dashboard.progresso_geral_percentual}%</p>
-          <div className="mt-4">
-            <ProgressBar percentual={dashboard.progresso_geral_percentual} />
+      <h3 className="text-subtitle mt-10 border-t border-border pt-8">Visão geral</h3>
+      <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <Card className="overflow-hidden !p-0">
+          <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+            <div className="p-6">
+              <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
+                Progresso geral
+              </p>
+              <p className="mt-1 text-3xl font-bold text-ink">{dashboard.progresso_geral_percentual}%</p>
+              <div className="mt-4">
+                <ProgressBar percentual={dashboard.progresso_geral_percentual} />
+              </div>
+            </div>
+            <div className="p-6">
+              <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
+                Pendências
+              </p>
+              <p className="mt-1 text-3xl font-bold text-ink">{dashboard.total_pendencias}</p>
+              <p className="text-caption mt-3 text-ink-muted">
+                {dashboard.total_pendencias === 0 ? "Nenhuma pendência" : "Atividades aguardando você"}
+              </p>
+            </div>
           </div>
-        </Card>
-
-        <Card>
-          <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
-            Pendências
-          </p>
-          <p className="mt-2 text-3xl font-bold">{dashboard.total_pendencias}</p>
-          <p className="text-caption mt-3 text-ink-muted">
-            {dashboard.total_pendencias === 0 ? "Nenhuma pendência" : "Atividades aguardando você"}
-          </p>
         </Card>
 
         <Card>
@@ -283,7 +254,7 @@ export default async function InicioPage() {
           )}
           <Link
             href="/materiais"
-            className="text-caption mt-4 inline-block font-semibold text-primary"
+            className="text-caption mt-4 inline-block font-semibold text-primary underline-offset-2 transition-colors hover:underline"
           >
             Ver todos os materiais
           </Link>

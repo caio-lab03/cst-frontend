@@ -21,14 +21,19 @@ function niceTicks(max: number, count = 4): number[] {
   return ticks;
 }
 
-/** Quebra o rótulo em até duas linhas num espaço próximo do meio, se for longo. */
+/** Quebra o rótulo em até duas linhas se for longo, mesmo sem espaço (ex: "Coordenador(a)"). */
 function wrapLabel(label: string): string[] {
-  if (label.length <= 12 || !label.includes(" ")) return [label];
-  const mid = Math.floor(label.length / 2);
-  let cut = label.lastIndexOf(" ", mid);
-  if (cut === -1) cut = label.indexOf(" ", mid);
-  if (cut === -1) return [label];
-  return [label.slice(0, cut), label.slice(cut + 1)];
+  if (label.length <= 10) return [label];
+  if (label.includes(" ")) {
+    const mid = Math.floor(label.length / 2);
+    let cut = label.lastIndexOf(" ", mid);
+    if (cut === -1) cut = label.indexOf(" ", mid);
+    if (cut !== -1) return [label.slice(0, cut), label.slice(cut + 1)];
+  }
+  const parenIdx = label.indexOf("(");
+  if (parenIdx > 0) return [label.slice(0, parenIdx), label.slice(parenIdx)];
+  const mid = Math.ceil(label.length / 2);
+  return [label.slice(0, mid), label.slice(mid)];
 }
 
 function roundedTopBarPath(x: number, baseline: number, w: number, height: number, r: number) {
