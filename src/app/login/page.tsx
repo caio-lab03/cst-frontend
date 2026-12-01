@@ -9,6 +9,15 @@ export const metadata = {
   title: "Entrar — CST",
 };
 
+const logosInstitucionais = [
+  { src: "/logo-isd-transparent.png", alt: "Instituto Santos Dumont — Ensino e Pesquisa", width: 699, height: 203 },
+  { src: "/icon1-transparent.png", alt: "OPAS — Organização Pan-Americana da Saúde", width: 188, height: 85 },
+  { src: "/logo2-transparent.png", alt: "Saúde sem Limite — Rede de Cuidados à Pessoa com Deficiência", width: 810, height: 455 },
+  { src: "/icon2-transparent.png", alt: "SUS 35 anos", width: 148, height: 80 },
+  { src: "/icon3-transparent.png", alt: "Ministério da Saúde", width: 185, height: 46 },
+  { src: "/icon4-transparent.png", alt: "Governo do Brasil", width: 277, height: 121 },
+];
+
 export default async function LoginPage({
   searchParams,
 }: {
@@ -32,48 +41,16 @@ export default async function LoginPage({
         </div>
 
         <div className="relative mt-6 flex flex-nowrap items-center justify-center gap-x-2 px-4 pb-10 lg:gap-x-4 lg:px-6 xl:gap-x-6">
-          <Image
-            src="/logo-isd-transparent.png"
-            alt="Instituto Santos Dumont — Ensino e Pesquisa"
-            width={699}
-            height={203}
-            className="h-4 w-auto lg:h-[22px] xl:h-[26px]"
-          />
-          <Image
-            src="/icon1-transparent.png"
-            alt="OPAS — Organização Pan-Americana da Saúde"
-            width={188}
-            height={85}
-            className="h-4 w-auto lg:h-[22px] xl:h-[26px]"
-          />
-          <Image
-            src="/logo2-transparent.png"
-            alt="Saúde sem Limite — Rede de Cuidados à Pessoa com Deficiência"
-            width={810}
-            height={455}
-            className="h-4 w-auto lg:h-[22px] xl:h-[26px]"
-          />
-          <Image
-            src="/icon2-transparent.png"
-            alt="SUS 35 anos"
-            width={148}
-            height={80}
-            className="h-4 w-auto lg:h-[22px] xl:h-[26px]"
-          />
-          <Image
-            src="/icon3-transparent.png"
-            alt="Ministério da Saúde"
-            width={185}
-            height={46}
-            className="h-4 w-auto lg:h-[22px] xl:h-[26px]"
-          />
-          <Image
-            src="/icon4-transparent.png"
-            alt="Governo do Brasil"
-            width={277}
-            height={121}
-            className="h-4 w-auto lg:h-[22px] xl:h-[26px]"
-          />
+          {logosInstitucionais.map((logo) => (
+            <Image
+              key={logo.src}
+              src={logo.src}
+              alt={logo.alt}
+              width={logo.width}
+              height={logo.height}
+              className="h-4 w-auto lg:h-[22px] xl:h-[26px]"
+            />
+          ))}
         </div>
       </section>
 
@@ -116,6 +93,19 @@ export default async function LoginPage({
                 Fale com o suporte
               </a>
             </p>
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 border-t border-border pt-6 md:hidden">
+            {logosInstitucionais.map((logo) => (
+              <Image
+                key={logo.src}
+                src={logo.src}
+                alt={logo.alt}
+                width={logo.width}
+                height={logo.height}
+                className="h-3 w-auto opacity-80"
+              />
+            ))}
           </div>
         </div>
       </section>
