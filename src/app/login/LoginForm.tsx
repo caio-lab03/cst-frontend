@@ -20,7 +20,7 @@ export function LoginForm() {
           type="email"
           required
           autoComplete="username"
-          placeholder="nome@instituicao.gov.br"
+          placeholder="nome@orgao.gov.br"
           className={inputClass}
         />
       </Campo>

@@ -31,48 +31,48 @@ export default async function LoginPage({
           />
         </div>
 
-        <div className="relative mt-6 flex flex-nowrap items-center justify-center gap-x-6 px-6 pb-10">
+        <div className="relative mt-6 flex flex-nowrap items-center justify-center gap-x-2 px-4 pb-10 lg:gap-x-4 lg:px-6 xl:gap-x-6">
           <Image
             src="/logo-isd-transparent.png"
             alt="Instituto Santos Dumont — Ensino e Pesquisa"
             width={699}
             height={203}
-            style={{ height: 26, width: "auto" }}
+            className="h-4 w-auto lg:h-[22px] xl:h-[26px]"
           />
           <Image
             src="/icon1-transparent.png"
             alt="OPAS — Organização Pan-Americana da Saúde"
             width={188}
             height={85}
-            style={{ height: 26, width: "auto" }}
+            className="h-4 w-auto lg:h-[22px] xl:h-[26px]"
           />
           <Image
             src="/logo2-transparent.png"
             alt="Saúde sem Limite — Rede de Cuidados à Pessoa com Deficiência"
             width={810}
             height={455}
-            style={{ height: 26, width: "auto" }}
+            className="h-4 w-auto lg:h-[22px] xl:h-[26px]"
           />
           <Image
             src="/icon2-transparent.png"
             alt="SUS 35 anos"
             width={148}
             height={80}
-            style={{ height: 26, width: "auto" }}
+            className="h-4 w-auto lg:h-[22px] xl:h-[26px]"
           />
           <Image
             src="/icon3-transparent.png"
             alt="Ministério da Saúde"
             width={185}
             height={46}
-            style={{ height: 26, width: "auto" }}
+            className="h-4 w-auto lg:h-[22px] xl:h-[26px]"
           />
           <Image
             src="/icon4-transparent.png"
             alt="Governo do Brasil"
             width={277}
             height={121}
-            style={{ height: 26, width: "auto" }}
+            className="h-4 w-auto lg:h-[22px] xl:h-[26px]"
           />
         </div>
       </section>
