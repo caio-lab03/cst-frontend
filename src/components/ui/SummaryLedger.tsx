@@ -21,8 +21,9 @@ export function SummaryLedger({ items, className = "" }: { items: LedgerItem[]; 
           const conteudo = (
             <>
               <span className="text-label block text-ink-muted">{item.label}</span>
+              {/* mt-auto: números alinhados na base mesmo quando o rótulo quebra em duas linhas */}
               <span
-                className={`mt-2 block font-mono text-[28px] leading-8 tabular-nums ${
+                className={`mt-auto block pt-2 font-mono text-[28px] leading-8 tabular-nums ${
                   destaque ? "text-stamp-warning" : "text-ink"
                 }`}
               >
@@ -34,11 +35,14 @@ export function SummaryLedger({ items, className = "" }: { items: LedgerItem[]; 
           return (
             <li key={item.label} className="min-w-[9.5rem] flex-1 border-r border-b border-border">
               {item.href ? (
-                <Link href={item.href} className="block h-full p-5 transition-colors duration-150 hover:bg-background">
+                <Link
+                  href={item.href}
+                  className="flex h-full flex-col p-5 transition-colors duration-150 hover:bg-background"
+                >
                   {conteudo}
                 </Link>
               ) : (
-                <div className="p-5">{conteudo}</div>
+                <div className="flex h-full flex-col p-5">{conteudo}</div>
               )}
             </li>
           );
