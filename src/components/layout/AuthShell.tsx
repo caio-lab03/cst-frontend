@@ -19,7 +19,7 @@ export function AuthShell({
         priority
       />
       <main
-        className={`glass-strong animate-in mt-8 w-full ${wide ? "max-w-2xl" : "max-w-md"} rounded-2xl p-6 sm:p-10`}
+        className={`surface-raised animate-in mt-8 w-full ${wide ? "max-w-2xl" : "max-w-md"} rounded-lg p-6 sm:p-10`}
       >
         {children}
       </main>

@@ -77,7 +77,7 @@ export default async function LoginPage({
             </div>
           )}
 
-          <div className="glass-strong animate-in mt-6 rounded-2xl p-6 sm:p-8">
+          <div className="surface-raised animate-in mt-6 rounded-lg p-6 sm:p-8">
             <LoginForm />
           </div>
 

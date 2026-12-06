@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 
-/**
- * A tipografia oficial do ISD (Brand Book v.02/2015) é "Agenda"
- * (Regular/Medium/Light), uma fonte proprietária. Manrope é usada aqui
- * como substituta gratuita mais próxima (geométrica, mesma família de
- * pesos). Para fidelidade total, licenciar Agenda e trocar aqui.
- */
-const brandFont = Manrope({
+// Plex Sans para texto corrido; Plex Mono para dados (datas, códigos, IDs, números).
+const brandFont = IBM_Plex_Sans({
   variable: "--font-brand",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
+const monoFont = IBM_Plex_Mono({
+  variable: "--font-data",
+  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -21,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${brandFont.variable} h-full antialiased`}>
+    <html lang="pt-BR" className={`${brandFont.variable} ${monoFont.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-background text-ink">
         {children}
       </body>

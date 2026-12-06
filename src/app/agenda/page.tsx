@@ -91,7 +91,7 @@ export default async function AgendaPage({
         Consulte compromissos, prazos e registros da sua jornada.
       </p>
 
-      <div className="mt-6 rounded-2xl bg-accent p-6 text-white">
+      <div className="mt-6 rounded-lg bg-accent p-6 text-white">
         <p className="text-caption font-semibold uppercase tracking-wide text-white/70">
           Próximo encontro
         </p>
@@ -104,7 +104,7 @@ export default async function AgendaPage({
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1fr]">
-        <Card glass>
+        <Card>
           <div className="flex items-center justify-between">
             <Link
               href={`/agenda?mes=${mesAnterior}&ano=${anoAnterior}`}
@@ -152,7 +152,7 @@ export default async function AgendaPage({
           </div>
         </Card>
 
-        <Card glass>
+        <Card>
           <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
             Compromissos do mês
           </p>
@@ -161,7 +161,7 @@ export default async function AgendaPage({
           ) : (
             <ul className="mt-3 flex flex-col gap-3">
               {proximosCompromissos.map((ev) => (
-                <li key={ev.id} className="rounded-xl border border-border p-3">
+                <li key={ev.id} className="rounded-md border border-border p-3">
                   <p className="text-caption font-semibold uppercase tracking-wide text-primary">{ev.tipo}</p>
                   <p className="text-body font-semibold">{ev.titulo}</p>
                   <p className="text-caption mt-1 text-ink-muted">

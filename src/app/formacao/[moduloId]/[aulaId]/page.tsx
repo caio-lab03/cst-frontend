@@ -35,7 +35,7 @@ export default async function AulaPage({
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
       <aside className="flex flex-col gap-8 bg-ink px-6 py-6 text-white md:w-72 md:shrink-0 md:py-8">
-        <div className="self-start rounded-xl bg-white px-3 py-2">
+        <div className="self-start rounded-md bg-white px-3 py-2">
           <Image
             src="/logo-cuidadores.png"
             alt="Programa Treinamento de Habilidades para Cuidadores"
@@ -62,7 +62,7 @@ export default async function AulaPage({
             <Link
               key={m.id}
               href={`/formacao/${m.id}/geral`}
-              className={`rounded-xl px-3 py-2 text-caption transition-colors ${
+              className={`rounded-md px-3 py-2 text-caption transition-colors ${
                 m.id === modulo.id ? "bg-white/15 font-semibold text-white" : "text-white/70 hover:bg-white/10"
               }`}
             >
@@ -89,7 +89,7 @@ export default async function AulaPage({
           </Badge>
         </div>
 
-        <div className="mt-6 rounded-2xl border border-border bg-surface p-6">
+        <div className="mt-6 rounded-lg border border-border bg-surface p-6">
           <p className="text-body text-ink-muted">
             O conteúdo detalhado das aulas deste módulo ainda não está disponível pela API da
             plataforma. Assim que o backend expuser o conteúdo por aula, esta tela passa a exibir

@@ -10,7 +10,7 @@ export function MobileHeader({ sessao }: { sessao: Usuario }) {
     .join("");
 
   return (
-    <header className="glass-strong sticky top-0 z-30 flex items-center justify-between rounded-none px-4 py-3 md:hidden">
+    <header className="surface-raised sticky top-0 z-30 flex items-center justify-between rounded-none px-4 py-3 md:hidden">
       <Image src="/logo-cuidadores.png" alt="Programa Treinamento de Habilidades para Cuidadores" width={724} height={490} style={{ height: 32, width: "auto" }} priority />
       <Link
         href="/perfil"

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 export function Tabela({ colunas, children }: { colunas: string[]; children: ReactNode }) {
   return (
-    <div className="overflow-x-auto rounded-2xl border border-border bg-surface">
+    <div className="overflow-x-auto rounded-lg border border-border bg-surface">
       <table className="w-full min-w-[640px] text-left text-caption">
         <thead className="border-b border-border text-ink-muted">
           <tr>
@@ -21,7 +21,7 @@ export function Tabela({ colunas, children }: { colunas: string[]; children: Rea
 
 export function Vazio({ children }: { children: ReactNode }) {
   return (
-    <p className="rounded-2xl border border-border bg-surface p-6 text-caption text-ink-muted">
+    <p className="rounded-lg border border-border bg-surface p-6 text-caption text-ink-muted">
       {children}
     </p>
   );

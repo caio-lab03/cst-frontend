@@ -44,7 +44,7 @@ export default async function FormacaoPage() {
         Avance no seu ritmo e acompanhe cada etapa da jornada.
       </p>
 
-      <Card glass className="mt-6 bg-accent-subtle">
+      <Card className="mt-6 bg-accent-subtle">
         <p className="text-caption font-semibold uppercase tracking-wide text-accent">
           Progresso geral
         </p>
@@ -58,7 +58,7 @@ export default async function FormacaoPage() {
 
       <h2 className="text-subtitle mt-10">Módulos da formação</h2>
       {modulos.length === 0 ? (
-        <div className="mt-4 rounded-2xl border border-border bg-surface p-6">
+        <div className="mt-4 rounded-lg border border-border bg-surface p-6">
           <p className="text-body text-ink-muted">Nenhum módulo disponível ainda.</p>
         </div>
       ) : (
@@ -67,7 +67,7 @@ export default async function FormacaoPage() {
             const status = statusDoModulo(m.progresso_percentual);
             return (
               <Link key={m.id} href={`/formacao/${m.id}/geral`}>
-                <Card glass className="h-full transition-shadow hover:shadow-[0_12px_40px_rgba(30,39,73,0.12)]">
+                <Card className="h-full transition-shadow hover:shadow-[0_12px_40px_rgba(30,39,73,0.12)]">
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="text-body font-semibold text-ink">{m.titulo}</h3>
                     <Badge tone={status.tone}>{status.label}</Badge>
@@ -87,7 +87,7 @@ export default async function FormacaoPage() {
         </div>
       )}
 
-      <div className="mt-6 flex overflow-hidden rounded-2xl border border-border bg-surface">
+      <div className="mt-6 flex overflow-hidden rounded-lg border border-border bg-surface">
         <span className="w-1.5 shrink-0 bg-art-green" />
         <div className="p-6">
           <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
@@ -98,7 +98,7 @@ export default async function FormacaoPage() {
           </p>
           <a
             href="/agenda"
-            className="mt-4 inline-flex items-center justify-center rounded-xl border border-accent bg-surface px-5 py-3 text-sm font-semibold text-accent transition-colors hover:bg-accent-subtle"
+            className="mt-4 inline-flex items-center justify-center rounded-md border border-accent bg-surface px-5 py-3 text-sm font-semibold text-accent transition-colors hover:bg-accent-subtle"
           >
             Ir para a agenda
           </a>

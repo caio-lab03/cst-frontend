@@ -50,7 +50,7 @@ export default async function AvaliacaoPage({
         Nota mínima para aprovação: 70%. Limite de {historico.limite_tentativas} tentativas por módulo.
       </p>
 
-      <Card glass className="mt-6">
+      <Card className="mt-6">
         {historico.aprovado ? (
           <p className="text-body text-success">
             Você já foi aprovado(a) neste módulo (maior nota: {historico.maior_nota}%).
@@ -72,7 +72,7 @@ export default async function AvaliacaoPage({
             {historico.tentativas.map((t) => (
               <div
                 key={t.numero}
-                className="flex items-center justify-between rounded-xl border border-border bg-surface px-4 py-3"
+                className="flex items-center justify-between rounded-md border border-border bg-surface px-4 py-3"
               >
                 <span className="text-caption text-ink-muted">
                   Tentativa {t.numero} ·{" "}

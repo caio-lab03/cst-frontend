@@ -21,7 +21,7 @@ export default async function PerfilPage() {
       </div>
       <p className="text-body mt-1 mb-6 text-ink-muted">Atualize seus dados e sua senha.</p>
 
-      <Card glass>
+      <Card>
         <PerfilForm
           key={`${sessao.nome}-${sessao.cpf}`}
           nome={sessao.nome}

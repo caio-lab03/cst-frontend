@@ -50,7 +50,7 @@ export default async function CertificadosPage() {
       </p>
 
       {solicitacoes.length === 0 ? (
-        <Card glass className="mt-6">
+        <Card className="mt-6">
           <p className="text-body text-ink-muted">
             Nenhuma solicitação de certificação ainda. Ela aparece aqui quando você concluir a trilha formativa.
           </p>
@@ -58,7 +58,7 @@ export default async function CertificadosPage() {
       ) : (
         <div className="mt-6 flex flex-col gap-4">
           {solicitacoes.map((s) => (
-            <Card key={s.id} glass>
+            <Card key={s.id}>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-body font-semibold text-ink">{s.modulo_titulo}</h2>
                 <Badge tone={statusInfo[s.status].tone}>{statusInfo[s.status].label}</Badge>
@@ -67,7 +67,7 @@ export default async function CertificadosPage() {
                 Nota: {s.nota}% · Solicitado em {formatarData(s.criado_em)}
               </p>
               {s.certificado && (
-                <div className="mt-4 rounded-xl bg-success-subtle p-4">
+                <div className="mt-4 rounded-md bg-success-subtle p-4">
                   <p className="text-caption font-semibold text-success">
                     Código de validação: {s.certificado.codigo_validacao}
                   </p>

@@ -96,7 +96,7 @@ export default async function InicioPage() {
           Olá, {sessao.nome}. Acompanhe aprovações, convites e as pessoas sob sua responsabilidade.
         </p>
 
-        <Card glass className="mt-6 overflow-hidden !p-0">
+        <Card className="mt-6 overflow-hidden !p-0">
           <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             <Link href="/usuarios/pendentes" className="block p-6 transition-colors hover:bg-background">
               <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
@@ -132,7 +132,7 @@ export default async function InicioPage() {
                   : "Visão da sua equipe de formação — Instrutores e Facilitadores — e dos convites em andamento."}
             </p>
             <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-2">
-              <Card glass>
+              <Card>
                 <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
                   {ehGestor ? "Usuários por perfil" : `${rotuloEquipe} por perfil`}
                 </p>
@@ -140,7 +140,7 @@ export default async function InicioPage() {
                   <Histogram data={dadosPorPerfil} />
                 </div>
               </Card>
-              <Card glass>
+              <Card>
                 <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
                   {ehGestor ? "Usuários por status" : `Status d${ehSupervisor ? "os seus instrutores" : "a sua equipe"}`}
                 </p>
@@ -148,7 +148,7 @@ export default async function InicioPage() {
                   <DonutChart data={dadosPorStatus} totalLabel={ehGestor ? "Usuários" : "Equipe"} />
                 </div>
               </Card>
-              <Card glass>
+              <Card>
                 <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
                   Convites por status
                 </p>
@@ -156,7 +156,7 @@ export default async function InicioPage() {
                   <DonutChart data={dadosPorConvite} totalLabel="Convites" />
                 </div>
               </Card>
-              <Card glass>
+              <Card>
                 <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
                   {ehGestor ? "Usuários por curso" : `${rotuloEquipe} por curso`}
                 </p>
@@ -182,7 +182,7 @@ export default async function InicioPage() {
       </p>
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_360px]">
-        <div className="relative overflow-hidden rounded-2xl bg-primary p-8 text-white">
+        <div className="relative overflow-hidden rounded-lg bg-primary p-8 text-white">
           <p className="text-caption relative font-semibold uppercase tracking-wide text-white/70">
             Em andamento
           </p>
@@ -196,7 +196,7 @@ export default async function InicioPage() {
           </p>
         </div>
 
-        <div className="rounded-2xl bg-warning-subtle p-6">
+        <div className="rounded-lg bg-warning-subtle p-6">
           <p className="text-caption font-semibold uppercase tracking-wide text-institutional">
             Próximo encontro
           </p>

@@ -34,7 +34,7 @@ export function Header({ sessao }: { sessao: Usuario }) {
     .join("");
 
   return (
-    <header className="glass sticky top-0 z-10 mb-6 hidden items-center justify-between gap-4 rounded-2xl px-5 py-3 md:flex">
+    <header className="surface sticky top-0 z-10 mb-6 hidden items-center justify-between gap-4 rounded-lg px-5 py-3 md:flex">
       <nav aria-label="Caminho" className="flex items-center gap-1.5 text-caption text-ink-muted">
         {migalhas.map((m, i) => (
           <span key={m.href} className="flex items-center gap-1.5">
@@ -49,7 +49,7 @@ export function Header({ sessao }: { sessao: Usuario }) {
           </span>
         ))}
       </nav>
-      <Link href="/perfil" className="flex items-center gap-2.5 rounded-xl px-2 py-1.5 transition-colors hover:bg-white/60">
+      <Link href="/perfil" className="flex items-center gap-2.5 rounded-md px-2 py-1.5 transition-colors hover:bg-white/60">
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-subtle text-caption font-bold text-primary">
           {iniciais}
         </span>

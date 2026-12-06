@@ -74,7 +74,7 @@ export default async function MateriaisPage({
         />
         <button
           type="submit"
-          className="inline-flex items-center justify-center rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#3d52d6]"
+          className="inline-flex items-center justify-center rounded-md bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#3d52d6]"
         >
           Buscar materiais
         </button>
@@ -100,13 +100,13 @@ export default async function MateriaisPage({
         {busca || tipo ? "Resultado da busca" : "Materiais recentes"}
       </h2>
       {materiais.length === 0 ? (
-        <div className="mt-4 rounded-2xl border border-border p-6">
+        <div className="mt-4 rounded-lg border border-border p-6">
           <p className="text-body text-ink-muted">Nenhum material disponível.</p>
         </div>
       ) : (
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {materiais.map((m) => (
-            <Card key={m.id} glass className="transition-shadow hover:shadow-[0_12px_40px_rgba(30,39,73,0.12)]">
+            <Card key={m.id} className="transition-shadow hover:shadow-[0_12px_40px_rgba(30,39,73,0.12)]">
               <div className="flex items-start justify-between gap-3">
                 <h3 className="text-body font-semibold text-ink">{m.titulo}</h3>
                 <Badge tone={tipoBadge[m.tipo].tone}>{tipoBadge[m.tipo].label}</Badge>
@@ -127,7 +127,7 @@ export default async function MateriaisPage({
         </div>
       )}
 
-      <div className="mt-8 flex flex-col gap-4 rounded-2xl bg-accent p-6 text-white sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-8 flex flex-col gap-4 rounded-lg bg-accent p-6 text-white sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-body font-semibold">Não encontrou o material?</p>
           <p className="text-caption text-white/80">
@@ -136,7 +136,7 @@ export default async function MateriaisPage({
         </div>
         <a
           href="/agenda"
-          className="inline-flex items-center justify-center rounded-xl bg-art-green px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#358f37]"
+          className="inline-flex items-center justify-center rounded-md bg-art-green px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#358f37]"
         >
           Falar com tutoria
         </a>

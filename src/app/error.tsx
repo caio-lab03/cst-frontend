@@ -16,7 +16,7 @@ export default function ErrorBoundary({
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-6 px-6 py-10 text-center">
-      <div className="glass-strong w-full max-w-md rounded-2xl p-8">
+      <div className="surface-raised w-full max-w-md rounded-lg p-8">
         <p className="text-section-title font-semibold text-ink">Algo deu errado</p>
         <p className="text-body mt-2 text-ink-muted">
           Não foi possível concluir essa ação agora. Tente novamente em instantes.
@@ -24,13 +24,13 @@ export default function ErrorBoundary({
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
           <button
             onClick={() => reset()}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#1829c9]"
+            className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors duration-150 active:scale-[0.98] hover:bg-[#1829c9]"
           >
             Tentar novamente
           </button>
           <Link
             href="/login"
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-primary bg-surface px-5 py-3 text-sm font-semibold text-primary transition-all duration-150 hover:-translate-y-0.5 hover:bg-primary-subtle"
+            className="inline-flex items-center justify-center gap-2 rounded-md border border-primary bg-surface px-5 py-3 text-sm font-semibold text-primary transition-colors duration-150 active:scale-[0.98] hover:bg-primary-subtle"
           >
             Voltar ao login
           </Link>

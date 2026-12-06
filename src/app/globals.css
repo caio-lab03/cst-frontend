@@ -1,50 +1,54 @@
 @import "tailwindcss";
 
+/*
+ * Tokens da Plataforma CST — único lugar de valores visuais.
+ * Documentação e regras de uso: DESIGN.md na raiz do frontend.
+ */
 :root {
-  /*
-   * Paleta — extraída da arte "background00.png" (painel esquerdo do
-   * login): azul e verde vívidos como cores de ação, periwinkle e
-   * verde médio (tons do ícone) como apoio, fundo cinza-claro neutro.
-   */
-  --color-primary: #2035fb; /* Azul vívido — texto "Cuidadores" / cruz do ícone */
+  /* Marca — extraída da arte "background00.png" (painel do login). Preservada. */
+  --color-primary: #2035fb; /* Azul vívido — ação principal, links, navegação ativa */
   --color-primary-subtle: #e3e6fe;
-  --color-success: #059138; /* Verde vívido — texto "Programa Treinamento" */
+  --color-success: #059138; /* Verde da marca — "Programa Treinamento" */
   --color-success-subtle: #e0f5e6;
-  --color-danger: #dc3545; /* Vermelho de erro (semântico, fora da arte) */
+  --color-danger: #dc3545;
   --color-danger-subtle: #fbe7e6;
   --color-warning: #8490ea; /* Periwinkle — lóbulo azul-claro do ícone */
   --color-warning-subtle: #ececfc;
-  --color-institutional: #16217d; /* Índigo profundo — âncora para superfícies grandes */
-  --color-accent: #546af0; /* Azul suave — destaques informativos (encontros, CTAs de apoio) */
+  --color-institutional: #16217d; /* Índigo profundo — superfícies institucionais */
+  --color-accent: #546af0; /* Azul suave — destaques informativos */
   --color-accent-subtle: #e5e9fd;
-  --color-surface: #ffffff;
-  --color-background: #f0f0f0; /* Cinza-claro de fundo da arte */
-  --color-ink: #1e2749;
-  --color-ink-muted: #6b7280;
-  --color-border: #e2e2e2;
-
-  /* Tokens crus da arte, para uso direto em ilustrações */
   --color-art-green: #44a744; /* Verde médio — lóbulo do ícone */
-  --color-art-blue-soft: #8490ea; /* = warning, alias semântico */
+  --color-art-blue-soft: #8490ea;
 
-  /* Espaçamento (estrutura herdada da prototipagem) */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
+  /* Neutros */
+  --color-surface: #ffffff;
+  --color-background: #f4f4f2;
+  --color-ink: #1e2749;
+  --color-ink-muted: #5b6270;
+  --color-border: #dcdcd7; /* filetes */
 
-  /* Raios (estrutura herdada da prototipagem) */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 22px;
-  --radius-2xl: 32px;
+  /* Carimbos de situação — texto e borda na mesma cor, fundo transparente.
+     Todos com contraste >= 4.5:1 sobre branco. */
+  --color-stamp-neutral: #4b5563; /* grafite */
+  --color-stamp-info: #16217d; /* em andamento / solicitação enviada */
+  --color-stamp-warning: #8a5700; /* âmbar — aguardando */
+  --color-stamp-success: #006d29; /* verde — aprovado / ativo / validado */
+  --color-stamp-danger: #951f19; /* vermelho — reprovado / bloqueado */
 
-  /* Superfícies elevadas (cards, navegação, painéis) — sólidas, sem vidro/blur. */
-  --shadow-surface: 0 1px 2px rgba(30, 39, 73, 0.06), 0 1px 3px rgba(30, 39, 73, 0.05);
-  --shadow-surface-strong: 0 2px 4px rgba(30, 39, 73, 0.06), 0 10px 28px rgba(30, 39, 73, 0.09);
+  /* Raios — discretos, nada de cantos exagerados */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Sombras — mínimas; separação vem dos filetes */
+  --shadow-surface: 0 1px 2px rgba(30, 39, 73, 0.05);
+  --shadow-surface-raised: 0 1px 2px rgba(30, 39, 73, 0.06), 0 4px 12px rgba(30, 39, 73, 0.06);
+
+  /* Movimento */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-fast: 120ms;
+  --duration-base: 160ms;
+  --duration-slow: 200ms;
 }
 
 @theme inline {
@@ -64,10 +68,20 @@
   --color-ink: var(--color-ink);
   --color-ink-muted: var(--color-ink-muted);
   --color-border: var(--color-border);
-
   --color-art-green: var(--color-art-green);
 
+  --color-stamp-neutral: var(--color-stamp-neutral);
+  --color-stamp-info: var(--color-stamp-info);
+  --color-stamp-warning: var(--color-stamp-warning);
+  --color-stamp-success: var(--color-stamp-success);
+  --color-stamp-danger: var(--color-stamp-danger);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+
   --font-sans: var(--font-brand);
+  --font-mono: var(--font-data);
 }
 
 body {
@@ -78,24 +92,63 @@ body {
   overflow-x: hidden;
 }
 
-/* Superfícies elevadas (cards, navegação, painéis de destaque) — sólidas, com sombra real, sem translucidez. */
-.glass {
+::selection {
+  background: var(--color-primary-subtle);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Superfícies — sólidas, filete + sombra mínima. */
+.surface {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-surface);
 }
 
-.glass-strong {
+.surface-raised {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-surface-strong);
+  box-shadow: var(--shadow-surface-raised);
 }
 
-/* Animações suaves — entrada discreta de conteúdo e microinterações. */
+/* Rótulos: 11px, maiúsculas, 600, 0.06em. */
+.text-label {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Números em dados: largura fixa e alinhamento consistente. */
+.tabular {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Carimbo: troca de situação com escala discreta 1.04 → 1. */
+@keyframes stamp-in {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.stamp {
+  animation: stamp-in var(--duration-base) var(--ease-out);
+}
+
+/* Entrada discreta de conteúdo de página (não usar em listas extensas). */
 @keyframes fade-in-up {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
@@ -104,32 +157,55 @@ body {
 }
 
 .animate-in {
-  animation: fade-in-up 0.35s ease-out both;
+  animation: fade-in-up var(--duration-slow) var(--ease-out) both;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-in {
-    animation: none;
+/* Esqueleto de carregamento no formato do conteúdo. */
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.55;
   }
 }
 
-/* Escala tipográfica (estrutura herdada da prototipagem) */
+.skeleton {
+  background: #e7e7e2;
+  border-radius: var(--radius-sm);
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in,
+  .stamp,
+  .skeleton {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+  }
+}
+
+/* Escala tipográfica — tracking por tamanho: negativo nos títulos, neutro no corpo. */
 .text-page-title {
-  font-size: 40px;
-  line-height: 48px;
-  font-weight: 700;
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .text-section-title {
-  font-size: 28px;
-  line-height: 36px;
-  font-weight: 700;
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 .text-subtitle {
   font-size: 18px;
   line-height: 26px;
   font-weight: 600;
+  letter-spacing: -0.005em;
 }
 
 .text-body {

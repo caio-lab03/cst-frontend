@@ -17,7 +17,7 @@ export function StatusBanner({
 }) {
   const classes = toneClasses[tone];
   return (
-    <div className={`flex items-start gap-3 rounded-xl px-4 py-3 ${classes.bg}`}>
+    <div className={`flex items-start gap-3 rounded-md px-4 py-3 ${classes.bg}`}>
       <span className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${classes.dot}`} />
       <div>
         <p className="text-body font-semibold text-ink">{title}</p>

@@ -19,7 +19,7 @@ export function Sidebar({ sessao, items = navItems }: { sessao: Usuario; items?:
     .slice(0, 2)
     .join("");
 
-  const linkBase = `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
+  const linkBase = `flex items-center gap-3 rounded-md px-3 py-2.5 text-sm transition-colors ${
     recolhida ? "justify-center px-0" : ""
   }`;
   const linkTone = (ativo: boolean) =>
@@ -27,13 +27,13 @@ export function Sidebar({ sessao, items = navItems }: { sessao: Usuario; items?:
 
   return (
     <aside
-      className={`glass-strong sticky top-0 hidden h-screen shrink-0 flex-col rounded-none transition-[width] duration-200 md:flex ${
+      className={`surface-raised sticky top-0 hidden h-screen shrink-0 flex-col rounded-none transition-[width] duration-200 md:flex ${
         recolhida ? "w-20" : "w-64"
       }`}
     >
       <div className={`flex items-center gap-2 px-6 py-5 ${recolhida ? "justify-center px-0" : ""}`}>
         {recolhida ? (
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-subtle text-sm font-bold text-primary">
+          <span className="flex h-9 w-9 items-center justify-center rounded-md bg-primary-subtle text-sm font-bold text-primary">
             CST
           </span>
         ) : (
@@ -83,7 +83,7 @@ export function Sidebar({ sessao, items = navItems }: { sessao: Usuario; items?:
           type="button"
           onClick={() => setRecolhida((v) => !v)}
           title={recolhida ? "Expandir menu" : "Recolher menu"}
-          className={`mb-1 flex w-full items-center gap-3 rounded-xl px-3 py-2 text-caption text-ink-muted transition-colors hover:bg-white/60 hover:text-ink ${
+          className={`mb-1 flex w-full items-center gap-3 rounded-md px-3 py-2 text-caption text-ink-muted transition-colors hover:bg-white/60 hover:text-ink ${
             recolhida ? "justify-center px-0" : ""
           }`}
         >
@@ -91,7 +91,7 @@ export function Sidebar({ sessao, items = navItems }: { sessao: Usuario; items?:
           {!recolhida && "Recolher menu"}
         </button>
 
-        <Link href="/perfil" className={`flex items-center gap-3 rounded-xl p-2 hover:bg-white/60 ${recolhida ? "justify-center" : ""}`}>
+        <Link href="/perfil" className={`flex items-center gap-3 rounded-md p-2 hover:bg-white/60 ${recolhida ? "justify-center" : ""}`}>
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-subtle text-caption font-bold text-primary">
             {iniciais}
           </span>
@@ -106,7 +106,7 @@ export function Sidebar({ sessao, items = navItems }: { sessao: Usuario; items?:
           <button
             type="submit"
             title={recolhida ? "Sair" : undefined}
-            className={`flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm text-ink-muted transition-colors hover:bg-white/60 hover:text-danger ${
+            className={`flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm text-ink-muted transition-colors hover:bg-white/60 hover:text-danger ${
               recolhida ? "justify-center px-0" : ""
             }`}
           >

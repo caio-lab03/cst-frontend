@@ -84,7 +84,7 @@ export default async function UsuarioDetalhePage({
       </Card>
 
       {ehAlunoDaTrilha && modulos.length > 0 && (
-        <Card glass className="mt-6">
+        <Card className="mt-6">
           <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
             Tutoria
           </p>
@@ -96,7 +96,7 @@ export default async function UsuarioDetalhePage({
             <input type="hidden" name="usuarioId" value={usuario.id} />
             <label className="flex flex-col gap-1 text-caption font-semibold">
               Módulo
-              <select name="moduloId" className="rounded-xl border border-border px-3 py-2 text-body">
+              <select name="moduloId" className="rounded-md border border-border px-3 py-2 text-body">
                 {modulos.map((m) => (
                   <option key={m.id} value={m.id}>
                     {m.titulo}
