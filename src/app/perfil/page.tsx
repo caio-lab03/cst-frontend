@@ -1,7 +1,6 @@
 import { AppShell } from "@/components/layout/AppShell";
-import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
-import { perfilLabel } from "@/lib/dados";
+import { rotuloPerfil } from "@/lib/nome";
 import { sair } from "@/lib/acoes";
 import { exigirSessao } from "@/lib/sessao";
 import { PerfilForm } from "./PerfilForm";
@@ -15,11 +14,14 @@ export default async function PerfilPage() {
 
   return (
     <AppShell>
-      <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-section-title">Meus dados</h1>
-        <Badge tone="primary">{perfilLabel[sessao.perfil]}</Badge>
-      </div>
-      <p className="text-body mt-1 mb-6 text-ink-muted">Atualize seus dados e sua senha.</p>
+      <h1 className="text-section-title">Meus dados</h1>
+      <p className="text-body mt-1 text-ink-muted">Atualize seus dados e sua senha.</p>
+      <dl className="mt-4 mb-6 flex flex-wrap gap-x-8 gap-y-2">
+        <div>
+          <dt className="text-label text-ink-muted">Perfil institucional</dt>
+          <dd className="text-body font-semibold text-ink">{rotuloPerfil(sessao)}</dd>
+        </div>
+      </dl>
 
       <Card>
         <PerfilForm

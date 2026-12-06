@@ -108,7 +108,7 @@ export default async function AgendaPage({
           <div className="flex items-center justify-between">
             <Link
               href={`/agenda?mes=${mesAnterior}&ano=${anoAnterior}`}
-              className="rounded-lg px-2 py-1 text-ink-muted hover:bg-white/60"
+              className="rounded-lg px-2 py-1 text-ink-muted hover:bg-background"
               aria-label="Mês anterior"
             >
               ←
@@ -118,7 +118,7 @@ export default async function AgendaPage({
             </p>
             <Link
               href={`/agenda?mes=${mesProximo}&ano=${anoProximo}`}
-              className="rounded-lg px-2 py-1 text-ink-muted hover:bg-white/60"
+              className="rounded-lg px-2 py-1 text-ink-muted hover:bg-background"
               aria-label="Próximo mês"
             >
               →

@@ -1,10 +1,11 @@
+import Link from "next/link";
 import { AppShell } from "@/components/layout/AppShell";
 import { AreaFacilitador } from "@/components/ui/AreaFacilitador";
-import { Badge } from "@/components/ui/Badge";
-import { Card } from "@/components/ui/Card";
+import { Button } from "@/components/ui/Button";
 import { inputClass } from "@/components/ui/Field";
 import { api } from "@/lib/api";
 import { formatarData } from "@/lib/dados";
+import type { ModuloApi } from "@/lib/mapeamento";
 import { consomeJornadaDeCurso } from "@/lib/permissoes";
 import { exigirSessao, obterToken } from "@/lib/sessao";
 
@@ -28,10 +29,10 @@ const tipos: { value: MaterialApi["tipo"] | ""; label: string }[] = [
   { value: "atividade", label: "Atividades" },
 ];
 
-const tipoBadge: Record<MaterialApi["tipo"], { label: string; tone: "primary" | "success" | "warning" }> = {
-  guia: { label: "Guia", tone: "primary" },
-  video: { label: "Vídeo", tone: "warning" },
-  atividade: { label: "Atividade", tone: "success" },
+const tipoLabel: Record<MaterialApi["tipo"], string> = {
+  guia: "Guia",
+  video: "Vídeo",
+  atividade: "Atividade",
 };
 
 export default async function MateriaisPage({
@@ -52,95 +53,108 @@ export default async function MateriaisPage({
 
   const { busca = "", tipo = "" } = await searchParams;
   const token = await obterToken();
-  const materiais = await api.get<MaterialApi[]>("/materiais", {
-    token: token ?? undefined,
-    query: { busca: busca || undefined, tipo: tipo || undefined },
-  });
+  const [materiais, modulos] = await Promise.all([
+    api.get<MaterialApi[]>("/materiais", {
+      token: token ?? undefined,
+      query: { busca: busca || undefined, tipo: tipo || undefined },
+    }),
+    api.get<ModuloApi[]>("/dashboard/modulos", { token: token ?? undefined }),
+  ]);
+  const ordemDoModulo = new Map(modulos.map((m, i) => [m.id, { numero: i + 1, titulo: m.titulo }]));
 
   return (
     <AppShell>
-      <h1 className="text-section-title">Materiais da formação</h1>
-      <p className="text-body mt-1 text-ink-muted">
-        Encontre guias, vídeos, atividades e materiais complementares.
-      </p>
+      <h1 className="text-section-title">Biblioteca de materiais</h1>
+      <p className="text-body mt-1 text-ink-muted">Guias, vídeos e atividades de apoio à trilha formativa.</p>
 
-      <form className="mt-6 flex flex-col gap-3 sm:flex-row">
+      <form role="search" className="mt-6 flex flex-col gap-3 sm:flex-row">
+        <label htmlFor="busca" className="sr-only">
+          Buscar material por título
+        </label>
         <input
+          id="busca"
           name="busca"
           type="search"
           defaultValue={busca}
           placeholder="Buscar por título"
           className={`${inputClass} flex-1`}
         />
-        <button
-          type="submit"
-          className="inline-flex items-center justify-center rounded-md bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#3d52d6]"
-        >
-          Buscar materiais
-        </button>
+        {tipo && <input type="hidden" name="tipo" value={tipo} />}
+        <Button type="submit">Buscar</Button>
       </form>
 
-      <div className="mt-4 flex flex-wrap gap-2">
-        {tipos.map((t) => (
-          <a
-            key={t.value}
-            href={`/materiais?${new URLSearchParams({ ...(busca ? { busca } : {}), ...(t.value ? { tipo: t.value } : {}) })}`}
-            className={`rounded-full px-4 py-2 text-caption font-semibold transition-colors ${
-              tipo === t.value
-                ? "bg-accent text-white"
-                : "border border-border text-ink-muted hover:bg-accent-subtle"
-            }`}
-          >
-            {t.label}
-          </a>
-        ))}
-      </div>
+      <nav aria-label="Filtrar por tipo" className="mt-4 flex flex-wrap gap-1 border-b border-border">
+        {tipos.map((t) => {
+          const ativo = tipo === t.value;
+          return (
+            <Link
+              key={t.value}
+              href={`/materiais?${new URLSearchParams({ ...(busca ? { busca } : {}), ...(t.value ? { tipo: t.value } : {}) })}`}
+              aria-current={ativo ? "page" : undefined}
+              className={`-mb-px border-b-2 px-3 py-2 text-caption font-semibold transition-colors ${
+                ativo ? "border-primary text-primary" : "border-transparent text-ink-muted hover:text-ink"
+              }`}
+            >
+              {t.label}
+            </Link>
+          );
+        })}
+      </nav>
 
-      <h2 className="text-subtitle mt-10">
-        {busca || tipo ? "Resultado da busca" : "Materiais recentes"}
-      </h2>
+      <p className="mt-6 mb-3 text-caption text-ink-muted">
+        <span className="font-mono tabular-nums">{materiais.length}</span>{" "}
+        {materiais.length === 1 ? "material" : "materiais"}
+        {busca && (
+          <>
+            {" "}
+            para “{busca}”
+          </>
+        )}
+      </p>
+
       {materiais.length === 0 ? (
-        <div className="mt-4 rounded-lg border border-border p-6">
-          <p className="text-body text-ink-muted">Nenhum material disponível.</p>
-        </div>
+        <p className="surface rounded-lg p-6 text-body text-ink-muted">Nenhum material encontrado.</p>
       ) : (
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {materiais.map((m) => (
-            <Card key={m.id} className="transition-shadow hover:shadow-[0_12px_40px_rgba(30,39,73,0.12)]">
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="text-body font-semibold text-ink">{m.titulo}</h3>
-                <Badge tone={tipoBadge[m.tipo].tone}>{tipoBadge[m.tipo].label}</Badge>
-              </div>
-              <p className="text-caption mt-2 text-ink-muted">
-                Publicado em {formatarData(m.data_publicacao)}
-              </p>
-              <a
-                href={m.url_acesso}
-                target="_blank"
-                rel="noreferrer"
-                className="text-caption mt-4 inline-block font-semibold text-primary"
-              >
-                Acessar material →
-              </a>
-            </Card>
-          ))}
-        </div>
+        <ul className="surface divide-y divide-border rounded-lg">
+          {materiais.map((m) => {
+            const modulo = m.modulo_associado_id ? ordemDoModulo.get(m.modulo_associado_id) : undefined;
+            return (
+              <li key={m.id} className="flex flex-col gap-2 px-5 py-4 sm:flex-row sm:items-center sm:gap-6">
+                <div className="min-w-0 flex-1">
+                  <p className="text-body font-semibold text-ink">{m.titulo}</p>
+                  <p className="text-caption mt-0.5 text-ink-muted">
+                    <span className="text-label">{tipoLabel[m.tipo]}</span>
+                    {modulo && (
+                      <>
+                        {" · "}
+                        Módulo <span className="font-mono tabular-nums">{String(modulo.numero).padStart(2, "0")}</span>
+                      </>
+                    )}
+                    {" · "}
+                    <span className="font-mono tabular-nums">{formatarData(m.data_publicacao)}</span>
+                  </p>
+                </div>
+                <a
+                  href={m.url_acesso}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-caption shrink-0 font-semibold text-primary underline-offset-2 hover:underline"
+                >
+                  Abrir material<span className="sr-only"> {m.titulo} (abre em nova aba)</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
       )}
 
-      <div className="mt-8 flex flex-col gap-4 rounded-lg bg-accent p-6 text-white sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="text-body font-semibold">Não encontrou o material?</p>
-          <p className="text-caption text-white/80">
-            Consulte o módulo correspondente ou entre em contato com a tutoria.
-          </p>
-        </div>
-        <a
-          href="/agenda"
-          className="inline-flex items-center justify-center rounded-md bg-art-green px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#358f37]"
-        >
-          Falar com tutoria
-        </a>
-      </div>
+      <p className="text-caption mt-8 text-ink-muted">
+        Não encontrou o que precisa? Consulte o módulo correspondente ou leve a dúvida a um{" "}
+        <Link href="/agenda" className="font-semibold text-primary underline-offset-2 hover:underline">
+          encontro de tutoria
+        </Link>
+        .
+      </p>
     </AppShell>
   );
 }

@@ -32,7 +32,8 @@ export function DonutChart({ data, totalLabel = "Total" }: { data: DonutDatum[];
         <svg viewBox={`0 0 ${SIZE} ${SIZE}`} width={SIZE} height={SIZE} role="img" aria-label="Gráfico de rosca">
           <circle cx={CENTER} cy={CENTER} r={RADIUS} fill="none" stroke="var(--color-background)" strokeWidth={STROKE} />
           <g transform={`rotate(-90 ${CENTER} ${CENTER})`}>
-            {segmentos.map((s) => (
+            {/* segmento vazio com ponta arredondada ainda pinta um ponto — não desenhar */}
+            {segmentos.filter((s) => s.comprimento > 0).map((s) => (
               <circle
                 key={s.label}
                 cx={CENTER}
@@ -53,7 +54,7 @@ export function DonutChart({ data, totalLabel = "Total" }: { data: DonutDatum[];
           </g>
         </svg>
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-2xl font-bold text-ink">
+          <span className="font-mono text-2xl tabular-nums text-ink">
             {hover !== null ? data[hover].value : total}
           </span>
           <span className="text-[11px] text-ink-muted">
@@ -76,8 +77,8 @@ export function DonutChart({ data, totalLabel = "Total" }: { data: DonutDatum[];
             >
               <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: d.color }} />
               <span className="flex-1 text-caption text-ink">{d.label}</span>
-              <span className="text-caption font-bold text-ink">{d.value}</span>
-              <span className="w-9 text-right text-[11px] text-ink-muted">{pct}%</span>
+              <span className="font-mono text-caption tabular-nums text-ink">{d.value}</span>
+              <span className="w-10 text-right font-mono text-[11px] tabular-nums text-ink-muted">{pct}%</span>
             </li>
           );
         })}
