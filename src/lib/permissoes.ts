@@ -43,6 +43,11 @@ export const perfilResponsavel: Record<PerfilConvidado, Perfil> = {
   facilitador: "instrutor",
 };
 
+/** Quem pode aparecer como responsável por um convite: Supervisor ou Instrutor já formador. */
+export function podeSerResponsavel(u: Usuario): boolean {
+  return Object.values(perfilResponsavel).includes(u.perfil) && !consomeJornadaDeCurso(u);
+}
+
 /** Perfis criados direto no banco pelo Gestor, sem convite por link (projeto-isd.md). */
 export const perfisCadastroDireto: Perfil[] = ["gestor", "coordenador", "secretario", "supervisor"];
 

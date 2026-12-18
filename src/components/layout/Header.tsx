@@ -17,6 +17,7 @@ const LABELS: Record<string, string> = {
   formacao: "Trilha formativa",
   geral: "Módulo",
   avaliacao: "Avaliação",
+  quiz: "Quiz",
   agenda: "Agenda",
   materiais: "Materiais",
   certificados: "Certificação",

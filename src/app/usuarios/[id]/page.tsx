@@ -5,9 +5,10 @@ import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { liberarTentativasTutoria } from "@/lib/acoes";
 import { ApiError, api } from "@/lib/api";
-import { escolaridadeLabel, formatarData, perfilLabel } from "@/lib/dados";
+import { escolaridadeLabel, formatarData, nomeEstado } from "@/lib/dados";
 import { usuarioDaApi, type ModuloApi, type UsuarioApi } from "@/lib/mapeamento";
 import { consomeJornadaDeCurso, perfisGestao } from "@/lib/permissoes";
+import { rotuloPerfil } from "@/lib/nome";
 import { exigirSessao, obterToken } from "@/lib/sessao";
 
 export const metadata = {
@@ -36,11 +37,12 @@ export default async function UsuarioDetalhePage({
     throw e;
   }
 
+  const consomeTrilha = usuario.perfil === "instrutor" || usuario.perfil === "facilitador";
   const campos: [string, string | undefined][] = [
     ["E-mail", usuario.email],
     ["CPF", usuario.cpf],
-    ["Perfil", perfilLabel[usuario.perfil]],
-    ["Curso", usuario.curso],
+    ["Perfil", rotuloPerfil(usuario)],
+    ["Estado", nomeEstado(usuario.estado)],
     ["Responsável", usuario.responsavelNome],
     ["Telefone", usuario.telefone],
     ["Data de nascimento", usuario.dataNascimento ? formatarData(usuario.dataNascimento) : undefined],
@@ -54,11 +56,11 @@ export default async function UsuarioDetalhePage({
     ["Graduação", usuario.graduacao],
     ["Instituição", usuario.instituicao],
     ["Formação", usuario.formacao],
+    ["Progresso na formação", consomeTrilha ? `${usuario.progresso}%` : undefined],
     ["Cadastrado em", formatarData(usuario.criadoEm)],
   ];
 
-  const ehAlunoDaTrilha = usuario.perfil === "instrutor" || usuario.perfil === "facilitador";
-  const modulos = ehAlunoDaTrilha
+  const modulos = consomeTrilha
     ? await api.get<ModuloApi[]>("/dashboard/modulos", { token: token ?? undefined })
     : [];
 
@@ -83,7 +85,7 @@ export default async function UsuarioDetalhePage({
         </dl>
       </Card>
 
-      {ehAlunoDaTrilha && modulos.length > 0 && (
+      {consomeTrilha && modulos.length > 0 && (
         <Card className="mt-6">
           <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
             Tutoria

@@ -9,7 +9,7 @@ describe("itensDeNavegacao", () => {
   it("facilitador e instrutor em formação veem a jornada de formação", () => {
     for (const s of [sessao("facilitador"), sessao("instrutor", "formacao")]) {
       const hrefs = itensDeNavegacao(s).map((i) => i.href);
-      expect(hrefs).toEqual(["/inicio", "/formacao", "/materiais", "/agenda", "/certificados"]);
+      expect(hrefs).toEqual(["/inicio", "/formacao", "/materiais", "/quiz", "/agenda", "/certificados"]);
     }
   });
 

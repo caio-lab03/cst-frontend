@@ -109,6 +109,7 @@ export const iconByHref: Record<string, ComponentType<IconProps>> = {
   "/formacao": IconBook,
   "/agenda": IconCalendar,
   "/materiais": IconFolder,
+  "/quiz": IconCheck,
   "/usuarios": IconUsers,
   "/usuarios/pendentes": IconCheck,
   "/usuarios/convites": IconMail,

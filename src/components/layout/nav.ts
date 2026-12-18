@@ -17,6 +17,7 @@ export const navItems: NavItem[] = [
   { href: "/inicio", label: "Painel", grupo: "Visão geral", mobile: true },
   { href: "/formacao", label: "Minha trilha", grupo: "Formação", mobile: true, curto: "Trilha" },
   { href: "/materiais", label: "Materiais didáticos", grupo: "Formação", mobile: true, curto: "Materiais" },
+  { href: "/quiz", label: "Quiz", grupo: "Formação" },
   { href: "/agenda", label: "Agenda de encontros", grupo: "Acompanhamento", mobile: true, curto: "Agenda" },
   { href: "/certificados", label: "Certificação", grupo: "Documentos", mobile: true, curto: "Certificado" },
 ];

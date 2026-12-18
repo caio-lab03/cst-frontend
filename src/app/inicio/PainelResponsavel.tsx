@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { StatusStamp } from "@/components/ui/StatusStamp";
 import { SummaryLedger } from "@/components/ui/SummaryLedger";
-import type { Convite, Usuario } from "@/lib/dados";
+import { nomeEstado, type Convite, type Usuario } from "@/lib/dados";
 import { nomeCurto, rotuloPerfil } from "@/lib/nome";
 import { situacaoUsuario } from "@/lib/status";
-import { indicadores, type CertificacaoPendente } from "./indicadores";
+import { indicadores, mediaProgresso, type CertificacaoPendente } from "./indicadores";
 import { Pendencias } from "./Pendencias";
+import { Progresso } from "./TabelasProgresso";
 
 /** Supervisor (forma Instrutores) e Instrutor formador (forma Facilitadores). */
 export function PainelResponsavel({
@@ -26,6 +27,8 @@ export function PainelResponsavel({
     .filter((u) => u.id !== sessao.id && u.perfil === alvo)
     .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
   const n = indicadores(equipe, convites, certificacoes);
+  const media = mediaProgresso(equipe);
+  const progressoDoGrupo = { label: "Progresso do grupo", value: media === null ? "—" : `${media}%` };
 
   return (
     <>
@@ -43,11 +46,13 @@ export function PainelResponsavel({
             ? [
                 { label: "Instrutores em formação", value: n.instrutoresEmFormacao },
                 { label: "Instrutores formadores", value: n.instrutoresFormadores },
+                progressoDoGrupo,
                 { label: "Cadastros aguardando você", value: n.pendentes.total, href: "/usuarios/pendentes", acao: true },
                 { label: "Certificações aguardando você", value: n.certificacoesPrimeiraInstancia, href: "/certificacoes", acao: true },
               ]
             : [
                 { label: "Facilitadores ativos", value: n.facilitadores },
+                progressoDoGrupo,
                 { label: "Cadastros aguardando você", value: n.pendentes.total, href: "/usuarios/pendentes", acao: true },
                 { label: "Certificações aguardando você", value: n.certificacoesPrimeiraInstancia, href: "/certificacoes", acao: true },
               ]
@@ -96,7 +101,7 @@ export function PainelResponsavel({
           </Link>
         </div>
         <p className="text-caption mt-1 text-ink-muted">
-          O progresso individual na trilha ainda não é disponibilizado pela plataforma para quem acompanha.
+          Progresso é a conclusão dos módulos da trilha. Tutorias, encontro presencial e piloto ainda não entram na conta.
         </p>
         {equipe.length === 0 ? (
           <p className="surface text-caption mt-4 rounded-lg p-5 text-ink-muted">
@@ -109,9 +114,14 @@ export function PainelResponsavel({
                 <Link href={`/usuarios/${u.id}`} className="min-w-0 flex-1 hover:underline">
                   <span className="block truncate text-sm font-semibold text-ink">{u.nome}</span>
                   <span className="text-caption block text-ink-muted">
-                    {rotuloPerfil(u)} · {u.curso}
+                    {rotuloPerfil(u)} · {nomeEstado(u.estado)}
                   </span>
                 </Link>
+                {u.status === "ativo" && (
+                  <span className="w-full sm:w-48">
+                    <Progresso valor={u.progresso} de={u.nome} />
+                  </span>
+                )}
                 <StatusStamp situacao={situacaoUsuario(u.status)} />
               </li>
             ))}

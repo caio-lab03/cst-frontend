@@ -5,7 +5,7 @@ import { Tabela, Vazio } from "@/components/usuarios/Tabela";
 import { Button } from "@/components/ui/Button";
 import { cancelarConvite, reenviarConvite } from "@/lib/acoes";
 import { api } from "@/lib/api";
-import { formatarData, perfilLabel } from "@/lib/dados";
+import { formatarData, nomeEstado, perfilLabel } from "@/lib/dados";
 import { conviteDaApi, usuarioDaApi, type ConviteApi, type UsuarioApi } from "@/lib/mapeamento";
 import { convitePodeSerCancelado, convitePodeSerReenviado, perfisConvidaveis } from "@/lib/permissoes";
 import { obterToken } from "@/lib/sessao";
@@ -42,7 +42,7 @@ export default function ConvitesPage() {
             {lista.length === 0 ? (
               <Vazio>Nenhum convite enviado.</Vazio>
             ) : (
-              <Tabela colunas={["Convidado", "Perfil", "Responsável", "Validade", "Status", "Ações"]}>
+              <Tabela colunas={["Convidado", "Perfil", "Estado", "Enviado por", "Responsável", "Validade", "Status", "Ações"]}>
                 {lista.map((c) => (
                   <tr key={c.id}>
                     <td className="px-4 py-3">
@@ -55,6 +55,8 @@ export default function ConvitesPage() {
                       )}
                     </td>
                     <td className="px-4 py-3">{perfilLabel[c.perfil]}</td>
+                    <td className="px-4 py-3">{nomeEstado(c.estado)}</td>
+                    <td className="px-4 py-3">{(c.criadoPorId && nomePorId.get(c.criadoPorId)) ?? "—"}</td>
                     <td className="px-4 py-3">{(c.responsavelId && nomePorId.get(c.responsavelId)) ?? "—"}</td>
                     <td className="px-4 py-3">{formatarData(c.expiraEm)}</td>
                     <td className="px-4 py-3">

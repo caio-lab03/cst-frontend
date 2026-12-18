@@ -2,10 +2,11 @@ import { DonutChart, type DonutDatum } from "@/components/ui/DonutChart";
 import { HierarchyView } from "@/components/ui/HierarchyView";
 import { Histogram, type HistogramDatum } from "@/components/ui/Histogram";
 import { SummaryLedger, type LedgerItem } from "@/components/ui/SummaryLedger";
-import { cursos, perfilLabel, type Convite, type Perfil, type StatusConvite, type StatusUsuario, type Usuario } from "@/lib/dados";
+import { perfilLabel, type Convite, type Perfil, type StatusConvite, type StatusUsuario, type Usuario } from "@/lib/dados";
 import { nomeCurto } from "@/lib/nome";
 import { indicadores, type CertificacaoPendente } from "./indicadores";
 import { Pendencias } from "./Pendencias";
+import { TabelasProgresso } from "./TabelasProgresso";
 
 const perfis: Perfil[] = ["gestor", "coordenador", "secretario", "supervisor", "instrutor", "facilitador"];
 
@@ -102,10 +103,6 @@ export function PainelGestao({
     value: convites.filter((c) => c.status === status).length,
     color,
   }));
-  const porCurso: HistogramDatum[] = cursos.map((curso) => ({
-    label: curso,
-    value: populacao.filter((u) => u.curso === curso).length,
-  }));
 
   return (
     <>
@@ -167,6 +164,8 @@ export function PainelGestao({
         </section>
       )}
 
+      <TabelasProgresso usuarios={usuarios} convites={convites} />
+
       <section aria-labelledby="indicadores" className="mt-10">
         <h2 id="indicadores" className="text-subtitle">
           {ehGestor ? "Distribuição da plataforma" : "Distribuição da equipe de formação"}
@@ -174,7 +173,7 @@ export function PainelGestao({
         <p className="text-caption mt-1 text-ink-muted">
           Contagens de pessoas e convites registrados hoje. Ainda não há série histórica.
         </p>
-        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2 lg:[&>:last-child]:col-span-2">
           <Grafico titulo="Pessoas por perfil">
             <Histogram data={porPerfil} />
           </Grafico>
@@ -183,9 +182,6 @@ export function PainelGestao({
           </Grafico>
           <Grafico titulo="Convites por situação">
             <DonutChart data={porConvite} totalLabel="Convites" />
-          </Grafico>
-          <Grafico titulo="Pessoas por curso">
-            <Histogram data={porCurso} color="var(--color-stamp-success)" colorHover="#00521f" />
           </Grafico>
         </div>
       </section>

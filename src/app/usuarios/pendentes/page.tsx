@@ -4,7 +4,7 @@ import { Tabela, Vazio } from "@/components/usuarios/Tabela";
 import { Button } from "@/components/ui/Button";
 import { decidirPendente } from "@/lib/acoes";
 import { api } from "@/lib/api";
-import { formatarData, perfilLabel } from "@/lib/dados";
+import { formatarData, nomeEstado, perfilLabel } from "@/lib/dados";
 import { usuarioDaApi, type UsuarioApi } from "@/lib/mapeamento";
 import { obterToken } from "@/lib/sessao";
 
@@ -25,7 +25,7 @@ export default function PendentesPage() {
 
         if (lista.length === 0) return <Vazio>Nenhuma conta aguardando aprovação.</Vazio>;
         return (
-          <Tabela colunas={["Nome", "Perfil", "Curso", "Cadastro em", "Decisão"]}>
+          <Tabela colunas={["Nome", "Perfil", "Estado", "Cadastro em", "Decisão"]}>
             {lista.map((u) => (
               <tr key={u.id}>
                 <td className="px-4 py-3">
@@ -35,7 +35,7 @@ export default function PendentesPage() {
                   <div className="text-ink-muted">{u.email}</div>
                 </td>
                 <td className="px-4 py-3">{perfilLabel[u.perfil]}</td>
-                <td className="px-4 py-3">{u.curso}</td>
+                <td className="px-4 py-3">{nomeEstado(u.estado)}</td>
                 <td className="px-4 py-3">{formatarData(u.criadoEm)}</td>
                 <td className="px-4 py-3">
                   <form action={decidirPendente} className="flex gap-2">

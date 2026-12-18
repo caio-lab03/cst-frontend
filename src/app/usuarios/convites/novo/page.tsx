@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { UsuariosShell } from "@/components/usuarios/UsuariosShell";
 import { api } from "@/lib/api";
 import { usuarioDaApi, type UsuarioApi } from "@/lib/mapeamento";
-import { perfisConvidaveis } from "@/lib/permissoes";
+import { perfisBase, perfisConvidaveis, podeSerResponsavel } from "@/lib/permissoes";
 import { obterToken } from "@/lib/sessao";
 import { NovoConviteForm } from "./NovoConviteForm";
 
@@ -27,14 +27,15 @@ export default function NovoConvitePage() {
         });
         const responsaveis = dados
           .map(usuarioDaApi)
-          .filter((u) => u.perfil === "coordenador" || u.perfil === "supervisor" || u.perfil === "instrutor")
+          .filter(podeSerResponsavel)
           .map((u) => ({ id: u.id, nome: u.nome, perfil: u.perfil }));
 
         return (
           <NovoConviteForm
             perfis={perfis}
             responsaveis={responsaveis}
-            responsavelFixo={sessao.perfil === "instrutor"}
+            responsavelFixo={!perfisBase.includes(sessao.perfil)}
+            estadoPadrao={sessao.estado}
           />
         );
       }}

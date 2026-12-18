@@ -24,7 +24,7 @@ export default async function CadastroPage({
       </p>
       <h1 className="text-section-title mt-1">Complete seu cadastro</h1>
       <p className="text-body mt-2 text-ink-muted">
-        Curso: {convite.curso}. Após o envio, sua conta passa por aprovação antes de liberar o acesso.
+        Após o envio, sua conta passa por aprovação antes de liberar o acesso.
       </p>
 
       <CadastroForm convite={convite} />

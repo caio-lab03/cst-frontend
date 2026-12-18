@@ -1,6 +1,5 @@
 import { ApiError, api } from "./api";
 import type { PerfilConvidado, StatusConvite } from "./dados";
-import { cursoIdParaNomeFn } from "./mapeamento";
 
 export { perfilLabel } from "./dados";
 
@@ -10,7 +9,6 @@ export type ConviteValido = {
   email: string;
   cpf: string;
   perfil: PerfilConvidado;
-  curso: string;
 };
 
 type ValidacaoConviteApi = {
@@ -21,7 +19,6 @@ type ValidacaoConviteApi = {
   email?: string | null;
   cpf?: string | null;
   perfil?: PerfilConvidado | null;
-  curso_id?: number | null;
   mensagem?: string | null;
 };
 
@@ -39,7 +36,6 @@ export async function buscarConvite(token: string): Promise<ConviteValido | null
       email: dados.email,
       cpf: dados.cpf,
       perfil: dados.perfil,
-      curso: cursoIdParaNomeFn(dados.curso_id),
     };
   } catch (e) {
     if (e instanceof ApiError) return null;

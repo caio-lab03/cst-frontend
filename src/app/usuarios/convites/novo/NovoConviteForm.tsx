@@ -14,10 +14,12 @@ export function NovoConviteForm({
   perfis,
   responsaveis,
   responsavelFixo,
+  estadoPadrao,
 }: {
   perfis: PerfilConvidado[];
   responsaveis: Responsavel[];
   responsavelFixo: boolean;
+  estadoPadrao?: string;
 }) {
   const [estado, acao] = useActionState(criarConvite, inicial);
 
@@ -35,7 +37,12 @@ export function NovoConviteForm({
         <input name="cpf" required inputMode="numeric" placeholder="000.000.000-00" className={inputClass} />
       </Campo>
 
-      <CamposDestino perfis={perfis} responsaveis={responsaveis} responsavelFixo={responsavelFixo} />
+      <CamposDestino
+        perfis={perfis}
+        responsaveis={responsaveis}
+        responsavelFixo={responsavelFixo}
+        estadoPadrao={estadoPadrao}
+      />
 
       <div className="sm:col-span-2">
         <Aviso estado={estado} />

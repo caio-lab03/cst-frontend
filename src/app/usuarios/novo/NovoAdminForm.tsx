@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { Aviso } from "@/components/ui/Aviso";
 import { Campo, inputClass } from "@/components/ui/Field";
 import { SubmitButton } from "@/components/ui/SubmitButton";
+import { CampoEstado } from "@/components/usuarios/CampoEstado";
 import { criarUsuarioDireto, type EstadoForm } from "@/lib/acoes";
 import { perfilLabel } from "@/lib/dados";
 import { perfisCadastroDireto } from "@/lib/permissoes";
@@ -42,6 +43,7 @@ export function NovoAdminForm() {
         </select>
       </Campo>
 
+      <CampoEstado label="Estado (obrigatório para supervisor)" required={false} />
       <Campo label="Instituição">
         <input name="instituicao" required className={inputClass} />
       </Campo>

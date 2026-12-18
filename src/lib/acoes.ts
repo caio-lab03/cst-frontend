@@ -3,8 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { ApiError, api } from "./api";
-import { cursos } from "./dados";
-import { cursoNomeParaId, escolaridadeParaApi, municipioUfParaApi, type ConviteApi } from "./mapeamento";
+import { estados } from "./dados";
+import { escolaridadeParaApi, municipioUfParaApi, type ConviteApi } from "./mapeamento";
 import { perfisBase, perfisCadastroDireto } from "./permissoes";
 import { buscarConvite } from "./convites";
 import { criarSessao, encerrarSessao, obterSessao, obterToken } from "./sessao";
@@ -153,6 +153,9 @@ export async function criarConvite(_prev: EstadoForm, fd: FormData): Promise<Est
   const cpfDigitado = txt(fd, "cpf");
   if (!cpfValido(cpfDigitado)) return { erro: `CPF inválido: ${cpfDigitado || "(vazio)"}.` };
 
+  const estado = txt(fd, "estado");
+  if (!(estado in estados)) return { erro: "Selecione o Estado." };
+
   const responsavelId = txt(fd, "responsavelId");
 
   try {
@@ -163,7 +166,7 @@ export async function criarConvite(_prev: EstadoForm, fd: FormData): Promise<Est
         email: txt(fd, "email"),
         cpf: formatarCpf(cpfDigitado),
         perfil: txt(fd, "perfil"),
-        curso_id: cursoNomeParaId(txt(fd, "curso")),
+        estado,
         responsavel_id: responsavelId ? Number(responsavelId) : undefined,
       },
       { token },
@@ -243,15 +246,14 @@ export async function importarCsv(_prev: EstadoForm, fd: FormData): Promise<Esta
   if (/cpf/i.test(linhas[0])) linhas.shift();
 
   const perfil = txt(fd, "perfil");
-  const curso = txt(fd, "curso");
-  if (!cursos.includes(curso)) return { erro: "Selecione o curso." };
-  const curso_id = cursoNomeParaId(curso);
+  const estado = txt(fd, "estado");
+  if (!(estado in estados)) return { erro: "Selecione o Estado." };
   const responsavelIdTxt = txt(fd, "responsavelId");
   const responsavel_id = responsavelIdTxt ? Number(responsavelIdTxt) : undefined;
 
   const convitesPayload = linhas.map((linha) => {
     const [nome = "", cpf = "", email = ""] = linha.split(sep).map((c) => c.trim().replace(/^"|"$/g, ""));
-    return { nome, cpf: formatarCpf(cpf), email, perfil, curso_id, responsavel_id };
+    return { nome, cpf: formatarCpf(cpf), email, perfil, estado, responsavel_id };
   });
 
   try {
@@ -362,6 +364,10 @@ export async function criarUsuarioDireto(_prev: EstadoForm, fd: FormData): Promi
     return { erro: "Selecione um perfil válido." };
   }
 
+  // Cada Supervisor responde pela formação de um Estado; os demais perfis atuam no programa todo.
+  const estado = txt(fd, "estado");
+  if (estado ? !(estado in estados) : perfil === "supervisor") return { erro: "Selecione o Estado do supervisor." };
+
   const nome = txt(fd, "nome");
   const email = txt(fd, "email");
   const cpf = txt(fd, "cpf");
@@ -384,6 +390,7 @@ export async function criarUsuarioDireto(_prev: EstadoForm, fd: FormData): Promi
         email,
         cpf: formatarCpf(cpf),
         perfil,
+        estado: estado || undefined,
         senha,
         telefone: txt(fd, "telefone") || undefined,
         instituicao,

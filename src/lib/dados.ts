@@ -4,7 +4,7 @@
  * conversão entre o formato da API (snake_case, IDs numéricos) e o formato
  * usado nas telas (camelCase, IDs em string).
  */
-export { cursos, perfilLabel, escolaridades, escolaridadeLabel } from "./constantes";
+export { estados, nomeEstado, perfilLabel, escolaridades, escolaridadeLabel } from "./constantes";
 
 export type Perfil = "gestor" | "coordenador" | "secretario" | "supervisor" | "instrutor" | "facilitador";
 export type PerfilConvidado = "instrutor" | "facilitador";
@@ -22,7 +22,10 @@ export type Usuario = {
   perfil: Perfil;
   etapaInstrutor?: EtapaInstrutor;
   status: StatusUsuario;
-  curso: string;
+  /** UF de vínculo com o programa (não é necessariamente a de residência). */
+  estado?: string;
+  /** Média de conclusão dos módulos da trilha, de 0 a 100. */
+  progresso: number;
   responsavelId?: string;
   responsavelNome?: string;
   telefone?: string;
@@ -47,7 +50,7 @@ export type Convite = {
   email: string;
   cpf: string;
   perfil: PerfilConvidado;
-  curso: string;
+  estado?: string;
   responsavelId?: string;
   criadoPorId?: string;
   status: StatusConvite;

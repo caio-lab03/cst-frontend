@@ -1,26 +1,8 @@
 /**
  * Conversão entre o contrato do backend (snake_case, IDs numéricos, campos
  * agrupados) e o formato usado nas telas (camelCase, IDs em string).
- *
- * ATENÇÃO: o backend não expõe uma lista de cursos (sem endpoint `/cursos`).
- * O mapeamento curso_id <-> nome abaixo assume a ordem fixa 1 = cursos[0],
- * 2 = cursos[1] (ver `lib/constantes.ts`). Confirmar com o time de backend
- * assim que existir uma fonte real para isso.
  */
-import { cursos, type Convite, type EtapaInstrutor, type Perfil, type PerfilConvidado, type StatusConvite, type StatusUsuario, type Usuario } from "./dados";
-
-const cursoIdParaNome: Record<number, string> = { 1: cursos[0], 2: cursos[1] };
-const nomeParaCursoId: Record<string, number> = { [cursos[0]]: 1, [cursos[1]]: 2 };
-
-export function cursoIdParaNomeFn(id?: number | null): string {
-  if (!id) return cursos[0];
-  return cursoIdParaNome[id] ?? cursos[0];
-}
-
-export function cursoNomeParaId(nome?: string): number {
-  if (!nome) return 1;
-  return nomeParaCursoId[nome] ?? 1;
-}
+import type { Convite, EtapaInstrutor, Perfil, PerfilConvidado, StatusConvite, StatusUsuario, Usuario } from "./dados";
 
 const escolaridadeDoBackend: Record<string, string> = { pos_graduacao: "pos" };
 const escolaridadeParaBackend: Record<string, string> = { pos: "pos_graduacao" };
@@ -57,7 +39,7 @@ export type UsuarioApi = {
   /** Só relevante quando perfil === "instrutor"; ausente = "formador" (ver lib/permissoes.ts). */
   etapa_instrutor?: EtapaInstrutor | null;
   status: StatusUsuario;
-  curso_id?: number | null;
+  estado?: string | null;
   responsavel_id?: number | null;
   responsavel_nome?: string | null;
   telefone?: string | null;
@@ -71,6 +53,7 @@ export type UsuarioApi = {
   qual_graduacao?: string | null;
   aceitou_termo_lgpd?: boolean;
   profissao?: string | null;
+  progresso_percentual?: number;
   criado_em: string;
 };
 
@@ -84,7 +67,8 @@ export function usuarioDaApi(u: UsuarioApi): Usuario {
     perfil: u.perfil,
     etapaInstrutor: u.etapa_instrutor ?? undefined,
     status: u.status,
-    curso: cursoIdParaNomeFn(u.curso_id),
+    estado: u.estado ?? undefined,
+    progresso: u.progresso_percentual ?? 0,
     responsavelId: u.responsavel_id != null ? String(u.responsavel_id) : undefined,
     responsavelNome: u.responsavel_nome ?? undefined,
     telefone: u.telefone ?? undefined,
@@ -111,7 +95,7 @@ export type ConviteApi = {
   email: string;
   cpf: string;
   perfil: PerfilConvidado;
-  curso_id?: number | null;
+  estado?: string | null;
   responsavel_id?: number | null;
   criado_por_id?: number | null;
   status: StatusConvite;
@@ -140,7 +124,7 @@ export function conviteDaApi(c: ConviteApi): Convite {
     email: c.email,
     cpf: c.cpf,
     perfil: c.perfil,
-    curso: cursoIdParaNomeFn(c.curso_id),
+    estado: c.estado ?? undefined,
     responsavelId: c.responsavel_id != null ? String(c.responsavel_id) : undefined,
     criadoPorId: c.criado_por_id != null ? String(c.criado_por_id) : undefined,
     status: c.status,
