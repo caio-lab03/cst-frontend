@@ -25,7 +25,7 @@ export function MobileTabBar({ items = navItems }: { items?: NavItem[] }) {
               <Link
                 href={item.href}
                 aria-current={atual ? "page" : undefined}
-                className={`relative flex min-h-14 flex-col items-center justify-center gap-0.5 px-1 text-[11px] ${
+                className={`relative flex min-h-14 flex-col items-center justify-center gap-0.5 px-1 text-[0.6875rem] ${
                   atual ? "font-semibold text-primary" : "text-ink-muted"
                 }`}
               >

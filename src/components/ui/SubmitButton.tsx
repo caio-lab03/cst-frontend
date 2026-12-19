@@ -6,7 +6,7 @@ import { Button } from "./Button";
 type Props = {
   children: string;
   pendingText?: string;
-  variant?: "primary" | "outline" | "neutral" | "danger" | "warning";
+  variant?: "primary" | "outline" | "neutral" | "danger";
   className?: string;
 };
 

@@ -53,7 +53,7 @@ export function CoSignatureFooter() {
           />
         </div>
 
-        <p className="text-center text-[11px] text-ink-muted">
+        <p className="text-center text-[0.6875rem] text-ink-muted">
           © {new Date().getFullYear()} CST — Instituto Santos Dumont. Todos os
           direitos reservados.
         </p>
@@ -63,7 +63,7 @@ export function CoSignatureFooter() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-[11px] font-semibold text-ink-muted hover:text-primary"
+              className="text-[0.6875rem] font-semibold text-ink-muted hover:text-primary"
             >
               {link.label}
             </Link>

@@ -23,10 +23,10 @@ const estadoTexto: Record<Estado, string> = {
 };
 
 const estadoCor: Record<Estado, string> = {
-  concluida: "border-stamp-success bg-stamp-success text-white",
+  concluida: "border-stamp-success bg-stamp-success text-on-solid",
   atual: "border-stamp-warning text-stamp-warning",
   pendente: "border-border text-ink-muted",
-  reprovada: "border-stamp-danger bg-stamp-danger text-white",
+  reprovada: "border-stamp-danger bg-stamp-danger text-on-solid",
   "sem-registro": "border-border text-ink-muted",
 };
 

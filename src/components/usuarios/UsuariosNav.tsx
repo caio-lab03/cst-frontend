@@ -17,7 +17,7 @@ export function UsuariosNav({ itens }: { itens: { href: string; label: string }[
           href={item.href}
           className={`rounded-full px-4 py-2 text-caption font-semibold transition-colors ${
             ativo(item.href)
-              ? "bg-primary text-white"
+              ? "bg-primary text-on-solid"
               : "bg-surface text-ink-muted hover:text-ink border border-border"
           }`}
         >

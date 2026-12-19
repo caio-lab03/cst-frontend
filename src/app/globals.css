@@ -7,10 +7,12 @@
 :root {
   /* Marca — extraída da arte "background00.png" (painel do login). Preservada. */
   --color-primary: #2035fb; /* Azul vívido — ação principal, links, navegação ativa */
+  --color-primary-hover: #1829c9;
   --color-primary-subtle: #e3e6fe;
   --color-success: #059138; /* Verde da marca — "Programa Treinamento" */
   --color-success-subtle: #e0f5e6;
   --color-danger: #dc3545;
+  --color-danger-hover: #b42a39;
   --color-danger-subtle: #fbe7e6;
   --color-warning: #8490ea; /* Periwinkle — lóbulo azul-claro do ícone */
   --color-warning-subtle: #ececfc;
@@ -26,6 +28,9 @@
   --color-ink: #1e2749;
   --color-ink-muted: #5b6270;
   --color-border: #dcdcd7; /* filetes */
+  --color-track: #e7e7e2; /* trilho de progresso e esqueleto */
+  --color-ink-hover: #141a33;
+  --color-on-solid: #ffffff; /* texto sobre fundo de cor cheia */
 
   /* Carimbos de situação — texto e borda na mesma cor, fundo transparente.
      Todos com contraste >= 4.5:1 sobre branco. */
@@ -51,6 +56,78 @@
   --duration-slow: 200ms;
 }
 
+/* Alto contraste (BarraAcessibilidade). Textos >= 7:1, conferido em acessibilidade.test.ts. */
+html[data-contraste="escuro"] {
+  color-scheme: dark;
+  --color-primary: #ffe600;
+  --color-primary-hover: #fff07a;
+  --color-primary-subtle: #2e2a00;
+  --color-success: #5dff8f;
+  --color-success-subtle: #00290f;
+  --color-danger: #ffa3a3;
+  --color-danger-hover: #ffc9c9;
+  --color-danger-subtle: #3a0000;
+  --color-warning: #ffc46b;
+  --color-warning-subtle: #332200;
+  --color-institutional: #8ab4ff;
+  --color-accent: #8ab4ff;
+  --color-accent-subtle: #1f2a44;
+  --color-art-green: #5dff8f;
+  --color-surface: #000000;
+  --color-background: #000000;
+  --color-ink: #ffffff;
+  --color-ink-hover: #d9d9d9;
+  --color-ink-muted: #e6e6e6;
+  --color-border: #bfbfbf;
+  --color-track: #4d4d4d;
+  --color-on-solid: #000000;
+  --color-stamp-neutral: #e6e6e6;
+  --color-stamp-info: #8ab4ff;
+  --color-stamp-warning: #ffc46b;
+  --color-stamp-success: #5dff8f;
+  --color-stamp-danger: #ffa3a3;
+}
+
+html[data-contraste="claro"] {
+  --color-primary: #0b1a9c;
+  --color-primary-hover: #000a5c;
+  --color-success: #004d1a;
+  --color-danger: #8a0000;
+  --color-danger-hover: #5c0000;
+  --color-warning: #5c3a00;
+  --color-institutional: #000a5c;
+  --color-accent: #0b1a9c;
+  --color-art-green: #004d1a;
+  --color-background: #ffffff;
+  --color-ink: #000000;
+  --color-ink-hover: #262626;
+  --color-ink-muted: #1a1a1a;
+  --color-border: #595959;
+  --color-track: #c4c4c4;
+  --color-stamp-neutral: #262626;
+  --color-stamp-info: #000a5c;
+  --color-stamp-warning: #5c3a00;
+  --color-stamp-success: #004d1a;
+  --color-stamp-danger: #7a0000;
+}
+
+html:is([data-contraste="escuro"], [data-contraste="claro"]) {
+  & :focus-visible {
+    outline: 3px solid var(--color-primary) !important;
+    outline-offset: 2px;
+  }
+  & ::placeholder {
+    color: var(--color-ink-muted);
+    opacity: 1;
+  }
+}
+
+/* Logos têm fundo transparente e texto escuro: ganham uma placa branca. */
+html[data-contraste="escuro"] img[data-nimg] {
+  background: #ffffff;
+  box-shadow: 0 0 0 4px #ffffff;
+}
+
 @theme inline {
   --color-primary: var(--color-primary);
   --color-primary-subtle: var(--color-primary-subtle);
@@ -69,6 +146,11 @@
   --color-ink-muted: var(--color-ink-muted);
   --color-border: var(--color-border);
   --color-art-green: var(--color-art-green);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-danger-hover: var(--color-danger-hover);
+  --color-ink-hover: var(--color-ink-hover);
+  --color-track: var(--color-track);
+  --color-on-solid: var(--color-on-solid);
 
   --color-stamp-neutral: var(--color-stamp-neutral);
   --color-stamp-info: var(--color-stamp-info);
@@ -115,10 +197,10 @@ body {
   box-shadow: var(--shadow-surface-raised);
 }
 
-/* Rótulos: 11px, maiúsculas, 600, 0.06em. */
+/* Rótulos: 11px (0.6875rem), maiúsculas, 600, 0.06em. */
 .text-label {
-  font-size: 11px;
-  line-height: 16px;
+  font-size: 0.6875rem;
+  line-height: 1rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -168,7 +250,7 @@ body {
 }
 
 .skeleton {
-  background: #e7e7e2;
+  background: var(--color-track);
   border-radius: var(--radius-sm);
   animation: skeleton-pulse 1.4s ease-in-out infinite;
 }
@@ -186,34 +268,34 @@ body {
   }
 }
 
-/* Escala tipográfica — tracking por tamanho: negativo nos títulos, neutro no corpo. */
+/* Escala tipográfica em rem, para acompanhar o aumento de texto — tracking por tamanho: negativo nos títulos, neutro no corpo. */
 .text-page-title {
-  font-size: 32px;
-  line-height: 40px;
+  font-size: 2rem;
+  line-height: 2.5rem;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 
 .text-section-title {
-  font-size: 26px;
-  line-height: 32px;
+  font-size: 1.625rem;
+  line-height: 2rem;
   font-weight: 600;
   letter-spacing: -0.015em;
 }
 
 .text-subtitle {
-  font-size: 18px;
-  line-height: 26px;
+  font-size: 1.125rem;
+  line-height: 1.625rem;
   font-weight: 600;
   letter-spacing: -0.005em;
 }
 
 .text-body {
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 1rem;
+  line-height: 1.5rem;
 }
 
 .text-caption {
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
 }

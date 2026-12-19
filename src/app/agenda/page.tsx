@@ -91,12 +91,12 @@ export default async function AgendaPage({
         Consulte compromissos, prazos e registros da sua jornada.
       </p>
 
-      <div className="mt-6 rounded-lg bg-accent p-6 text-white">
-        <p className="text-caption font-semibold uppercase tracking-wide text-white/70">
+      <div className="mt-6 rounded-lg bg-accent p-6 text-on-solid">
+        <p className="text-caption font-semibold uppercase tracking-wide">
           Próximo encontro
         </p>
         <h2 className="text-subtitle mt-2">{proximoEvento?.titulo ?? "Nenhum encontro agendado"}</h2>
-        <p className="text-caption mt-1 text-white/80">
+        <p className="text-caption mt-1">
           {proximoEvento
             ? new Date(proximoEvento.data_inicio).toLocaleString("pt-BR", { dateStyle: "long", timeStyle: "short" })
             : "Os encontros marcados aparecem aqui."}
@@ -125,9 +125,9 @@ export default async function AgendaPage({
             </Link>
           </div>
 
-          <div className="mt-4 grid grid-cols-7 gap-2 text-center">
+          <div className="mt-4 grid grid-cols-7 gap-x-1 gap-y-2 text-center sm:gap-2">
             {semana.map((dia) => (
-              <span key={dia} className="text-[11px] font-semibold text-ink-muted">
+              <span key={dia} className="text-[min(0.6875rem,3.5vw)] font-semibold text-ink-muted">
                 {dia}
               </span>
             ))}
@@ -138,8 +138,8 @@ export default async function AgendaPage({
               return (
                 <span
                   key={dia}
-                  className={`relative flex h-8 w-8 items-center justify-center justify-self-center rounded-full text-caption ${
-                    hojeEmDestaque ? "bg-accent font-bold text-white" : "text-ink hover:bg-accent-subtle"
+                  className={`relative flex aspect-square w-full max-w-8 items-center justify-center justify-self-center rounded-full text-caption ${
+                    hojeEmDestaque ? "bg-accent font-bold text-on-solid" : "text-ink hover:bg-accent-subtle"
                   }`}
                 >
                   {dia}

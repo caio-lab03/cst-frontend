@@ -70,7 +70,7 @@ export function Header({ sessao }: { sessao: Usuario }) {
         </span>
         <span className="hidden text-left lg:block">
           <span className="block text-caption font-semibold leading-tight text-ink">{nomeCurto(sessao.nome)}</span>
-          <span className="block text-[11px] leading-tight text-ink-muted">{rotuloPerfil(sessao)}</span>
+          <span className="block text-[0.6875rem] leading-tight text-ink-muted">{rotuloPerfil(sessao)}</span>
         </span>
       </Link>
     </header>

@@ -1,19 +1,17 @@
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-type Variant = "primary" | "outline" | "neutral" | "danger" | "warning";
+type Variant = "primary" | "outline" | "neutral" | "danger";
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-primary text-white hover:bg-[#1829c9] focus-visible:ring-warning",
+    "bg-primary text-on-solid hover:bg-primary-hover focus-visible:ring-warning",
   outline:
     "bg-surface text-primary border border-primary hover:bg-primary-subtle focus-visible:ring-warning",
   neutral:
-    "bg-ink text-white hover:bg-[#141a33] focus-visible:ring-warning",
+    "bg-ink text-on-solid hover:bg-ink-hover focus-visible:ring-warning",
   danger:
-    "bg-danger text-white hover:bg-[#b42a39] focus-visible:ring-warning",
-  warning:
-    "bg-warning text-ink hover:bg-[#6570d6] hover:text-white focus-visible:ring-institutional",
+    "bg-danger text-on-solid hover:bg-danger-hover focus-visible:ring-warning",
 };
 
 const base =

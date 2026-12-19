@@ -24,7 +24,7 @@ export default function ErrorBoundary({
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
           <button
             onClick={() => reset()}
-            className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors duration-150 active:scale-[0.98] hover:bg-[#1829c9]"
+            className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-on-solid transition-colors duration-150 active:scale-[0.98] hover:bg-primary-hover"
           >
             Tentar novamente
           </button>

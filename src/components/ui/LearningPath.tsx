@@ -30,7 +30,7 @@ export function LearningPath({ modulos }: { modulos: ModuloApi[] }) {
               aria-hidden
               className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-[1.5px] font-mono text-sm tabular-nums ${
                 concluido
-                  ? "border-stamp-success bg-stamp-success text-white"
+                  ? "border-stamp-success bg-stamp-success text-on-solid"
                   : ehAtual
                     ? "border-primary text-primary"
                     : "border-border text-ink-muted"

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { BarraAcessibilidade } from "@/components/layout/BarraAcessibilidade";
+import { SCRIPT_PREFERENCIAS } from "@/lib/acessibilidade";
 import "./globals.css";
 
 // Plex Sans para texto corrido; Plex Mono para dados (datas, códigos, IDs, números).
@@ -23,8 +25,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${brandFont.variable} ${monoFont.variable} h-full antialiased`}>
+    <html
+      lang="pt-BR"
+      className={`${brandFont.variable} ${monoFont.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_PREFERENCIAS }} />
+      </head>
       <body className="min-h-full flex flex-col bg-background text-ink">
+        <BarraAcessibilidade />
         {children}
       </body>
     </html>

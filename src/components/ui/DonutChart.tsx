@@ -27,7 +27,7 @@ export function DonutChart({ data, totalLabel = "Total" }: { data: DonutDatum[];
   });
 
   return (
-    <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-center">
+    <div className="flex flex-wrap items-center justify-center gap-6">
       <div className="relative shrink-0" style={{ width: SIZE, height: SIZE }}>
         <svg viewBox={`0 0 ${SIZE} ${SIZE}`} width={SIZE} height={SIZE} role="img" aria-label="Gráfico de rosca">
           <circle cx={CENTER} cy={CENTER} r={RADIUS} fill="none" stroke="var(--color-background)" strokeWidth={STROKE} />
@@ -57,13 +57,13 @@ export function DonutChart({ data, totalLabel = "Total" }: { data: DonutDatum[];
           <span className="font-mono text-2xl tabular-nums text-ink">
             {hover !== null ? data[hover].value : total}
           </span>
-          <span className="text-[11px] text-ink-muted">
+          <span className="text-[0.6875rem] text-ink-muted">
             {hover !== null ? data[hover].label : totalLabel}
           </span>
         </div>
       </div>
 
-      <ul className="flex w-full flex-col gap-2">
+      <ul className="flex min-w-[min(14rem,100%)] flex-1 flex-col gap-2">
         {data.map((d, i) => {
           const pct = total > 0 ? Math.round((d.value / total) * 100) : 0;
           return (
@@ -78,7 +78,7 @@ export function DonutChart({ data, totalLabel = "Total" }: { data: DonutDatum[];
               <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: d.color }} />
               <span className="flex-1 text-caption text-ink">{d.label}</span>
               <span className="font-mono text-caption tabular-nums text-ink">{d.value}</span>
-              <span className="w-10 text-right font-mono text-[11px] tabular-nums text-ink-muted">{pct}%</span>
+              <span className="w-10 text-right font-mono text-[0.6875rem] tabular-nums text-ink-muted">{pct}%</span>
             </li>
           );
         })}

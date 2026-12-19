@@ -9,7 +9,7 @@ export function ProgressBar({
   percentual,
   tone = "primary",
   label = "Progresso",
-  trackClassName = "bg-[#e7e7e2]",
+  trackClassName = "bg-track",
 }: {
   percentual: number;
   tone?: Tone;

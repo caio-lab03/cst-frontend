@@ -22,7 +22,7 @@ export function OfficialBrandBadge({
 
   return (
     <div className={`inline-flex flex-col rounded-md px-4 py-2 ${containerClasses}`}>
-      <span className={`text-[10px] font-semibold uppercase tracking-wide ${captionClasses}`}>
+      <span className={`text-[0.625rem] font-semibold uppercase tracking-wide ${captionClasses}`}>
         {caption}
       </span>
       {logoSrc ? (

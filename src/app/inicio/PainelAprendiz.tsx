@@ -73,7 +73,7 @@ export function PainelAprendiz({
               </p>
               <Link
                 href={`/formacao/${proximo.id}/geral`}
-                className="mt-4 inline-flex min-h-11 items-center rounded-md bg-primary px-5 text-sm font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-institutional active:scale-[0.98]"
+                className="mt-4 inline-flex min-h-11 items-center rounded-md bg-primary px-5 text-sm font-semibold text-on-solid transition-[background-color,transform] duration-150 hover:bg-institutional active:scale-[0.98]"
               >
                 {proximo.progresso_percentual > 0 ? "Continuar módulo" : "Iniciar módulo"}
               </Link>

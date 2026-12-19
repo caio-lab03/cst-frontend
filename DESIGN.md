@@ -59,6 +59,14 @@ Ao trocar de situação: escala 1,04 → 1 em 160ms (`.stamp`).
 - Sem animação de entrada em listas extensas; sem efeito que atrase a navegação.
 - `prefers-reduced-motion: reduce` desliga animações e transições.
 
+## Acessibilidade
+
+`BarraAcessibilidade` (layout raiz) oferece texto de 100% a 150%, dois temas de alto contraste e o VLibras.
+
+- Tamanhos de fonte e entrelinhas em `rem`, nunca em `px`: o aumento muda a fonte do `<html>`.
+- Temas em `html[data-contraste]` no `globals.css`. Cor nova precisa de valor nos dois temas; textos com pelo menos 7:1 (`acessibilidade.test.ts`).
+- Texto sobre fundo de cor cheia usa `text-on-solid`, não `text-white`.
+
 ## Carregamento e vazios
 
 - Esqueletos (`.skeleton`) com o formato do conteúdo real — nunca spinner de tela inteira.

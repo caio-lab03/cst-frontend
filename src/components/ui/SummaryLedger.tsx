@@ -23,7 +23,7 @@ export function SummaryLedger({ items, className = "" }: { items: LedgerItem[]; 
               <span className="text-label block text-ink-muted">{item.label}</span>
               {/* mt-auto: números alinhados na base mesmo quando o rótulo quebra em duas linhas */}
               <span
-                className={`mt-auto block pt-2 font-mono text-[28px] leading-8 tabular-nums ${
+                className={`mt-auto block pt-2 font-mono text-[1.75rem] leading-8 tabular-nums ${
                   destaque ? "text-stamp-warning" : "text-ink"
                 }`}
               >

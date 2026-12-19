@@ -20,7 +20,7 @@ export function HierarchyView({ niveis }: { niveis: NivelHierarquia[] }) {
             <span className="font-mono tabular-nums">{String(i + 1).padStart(2, "0")}</span> · {n.nivel}
           </p>
           <p className="text-caption mt-0.5 text-ink-muted">{n.descricao}</p>
-          <p className="mt-3 font-mono text-[28px] leading-8 tabular-nums text-ink">{n.ativos}</p>
+          <p className="mt-3 font-mono text-[1.75rem] leading-8 tabular-nums text-ink">{n.ativos}</p>
           <p className="text-caption text-ink-muted">{n.ativos === 1 ? "ativo" : "ativos"}</p>
           {n.detalhe && <p className="text-caption mt-2 text-ink">{n.detalhe}</p>}
           {n.pendentes > 0 && (
