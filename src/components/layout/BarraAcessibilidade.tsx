@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import Script from "next/script";
 import { CHAVE_CONTRASTE, CHAVE_FONTE, CONTRASTES, TAMANHOS } from "@/lib/acessibilidade";
+import { IconContrast } from "./icons";
 
 const VLIBRAS = "https://vlibras.gov.br/app";
 
@@ -72,18 +73,23 @@ export function BarraAcessibilidade() {
           A+
         </button>
       </div>
-      <select
-        aria-label="Contraste"
-        value={contraste}
-        onChange={(e) => mudarContraste(e.target.value)}
-        className="h-11 rounded-md bg-surface px-2 font-semibold text-ink"
-      >
-        {CONTRASTES.map((c) => (
-          <option key={c.valor} value={c.valor}>
-            {c.label}
-          </option>
-        ))}
-      </select>
+      {/* O select nativo cobre o ícone, invisível: clique, teclado e leitor de tela continuam funcionando. */}
+      <div className="relative flex h-11 w-11 items-center justify-center rounded-md outline-primary hover:bg-background has-[:focus-visible]:outline-2">
+        <IconContrast />
+        <select
+          aria-label="Contraste"
+          title="Contraste"
+          value={contraste}
+          onChange={(e) => mudarContraste(e.target.value)}
+          className="absolute inset-0 cursor-pointer bg-surface text-ink opacity-0"
+        >
+          {CONTRASTES.map((c) => (
+            <option key={c.valor} value={c.valor}>
+              {c.label}
+            </option>
+          ))}
+        </select>
+      </div>
       <Script
         src={`${VLIBRAS}/vlibras-plugin.js`}
         strategy="lazyOnload"

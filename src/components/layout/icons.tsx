@@ -104,6 +104,15 @@ export function IconLogout({ className = base }: IconProps) {
   );
 }
 
+export function IconContrast({ className = base }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" />
+    </svg>
+  );
+}
+
 export const iconByHref: Record<string, ComponentType<IconProps>> = {
   "/inicio": IconHome,
   "/formacao": IconBook,

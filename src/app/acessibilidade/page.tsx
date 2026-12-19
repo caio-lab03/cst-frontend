@@ -12,7 +12,7 @@ const recursos = [
   {
     nome: "Alto contraste",
     descricao:
-      "No topo da página, escolha entre as cores padrão, o alto contraste escuro (fundo preto) e o alto contraste claro (fundo branco).",
+      "Use o ícone de contraste (círculo meio preenchido), no topo da página, para escolher entre as cores padrão, o alto contraste escuro (fundo preto) e o alto contraste claro (fundo branco).",
   },
   {
     nome: "Tradução para Libras",
