@@ -173,7 +173,7 @@ export function PainelGestao({
         <p className="text-caption mt-1 text-ink-muted">
           Contagens de pessoas e convites registrados hoje. Ainda não há série histórica.
         </p>
-        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2 lg:[&>:last-child]:col-span-2">
+        <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(22rem,100%),1fr))] gap-4 [&>:last-child]:col-span-full">
           <Grafico titulo="Pessoas por perfil">
             <Histogram data={porPerfil} />
           </Grafico>
