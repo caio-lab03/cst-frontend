@@ -22,6 +22,9 @@ const LABELS: Record<string, string> = {
   materiais: "Materiais",
   certificados: "Certificação",
   certificacoes: "Certificações",
+  acessibilidade: "Acessibilidade",
+  "termos-de-uso": "Termos de Uso",
+  "politica-de-privacidade": "Política de Privacidade",
 };
 
 /** Header fixo do desktop: breadcrumbs da rota atual + atalho para o perfil. */
