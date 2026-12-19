@@ -31,7 +31,8 @@ type SolicitacaoApi = {
 
 export default async function CertificadosPage() {
   const sessao = await exigirSessao();
-  if (!consomeJornadaDeCurso(sessao)) redirect("/nao-autorizado");
+  // Instrutor já formador continua com acesso ao certificado que obteve.
+  if (!consomeJornadaDeCurso(sessao) && sessao.perfil !== "instrutor") redirect("/nao-autorizado");
 
   const token = await obterToken();
   const solicitacoes = await api.get<SolicitacaoApi[]>("/avaliacoes/certificacoes/minhas", {

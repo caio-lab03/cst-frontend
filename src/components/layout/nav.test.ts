@@ -26,6 +26,11 @@ describe("itensDeNavegacao", () => {
     expect(itensDeNavegacao(sessao("coordenador")).map((i) => i.href)).not.toContain("/usuarios/novo");
   });
 
+  it("instrutor formador mantém acesso ao próprio certificado; supervisor não tem", () => {
+    expect(itensDeNavegacao(sessao("instrutor", "formador")).map((i) => i.href)).toContain("/certificados");
+    expect(itensDeNavegacao(sessao("supervisor")).map((i) => i.href)).not.toContain("/certificados");
+  });
+
   it("barra do celular nunca passa de 5 itens", () => {
     for (const p of ["gestor", "coordenador", "secretario", "supervisor", "instrutor", "facilitador"] as const) {
       expect(itensDeNavegacao(sessao(p)).filter((i) => i.mobile).length).toBeLessThanOrEqual(5);

@@ -43,6 +43,9 @@ export function itensDeNavegacao(sessao: Usuario): NavItem[] {
       curto: GESTAO_MOBILE[item.href],
     })),
     { href: "/certificacoes", label: "Certificações", grupo: "Gestão institucional", mobile: true },
+    ...(sessao.perfil === "instrutor"
+      ? [{ href: "/certificados", label: "Meu certificado", grupo: "Documentos" }]
+      : []),
   ];
 }
 
